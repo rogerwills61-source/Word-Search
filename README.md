@@ -17,13 +17,6 @@ An installable, offline-first, single-player **Word Search** Progressive Web App
 - **Two-Stage Hints, Auto-Pausing Timer & Resettable Statistics:** First hint pulses the starting letter (panning into view if zoomed); second hint reveals the word. Statistics persist over time and can be reset anytime via confirmation.
 - **Appearance, Audio & Haptics:** Light and Dark modes across 4 solid-opaque colour palettes (*Botanical Emerald*, *Broadsheet Ink*, *Slate & Cobalt*, *Warm Parchment*), plus independent Web Audio and mobile haptics toggles.
 
-## Deploying to GitHub Pages
-
-1. Create a GitHub repository (for example, `word-search`).
-2. Upload the contents of this bundle (`index.html`, `wordlists.js`, `manifest.json`, `sw.js`, `README.md`, and the `icons/` folder) to the repository root.
-3. Open **Settings → Pages**, set **Source** to **Deploy from a branch** (`main`, `/ (root)`), and save.
-4. Visit your live GitHub Pages URL on phone or desktop and use **Menu → Install App** (or your browser's Add to Home Screen prompt) for full-screen offline play.
-
 ## Keyboard Shortcuts (Desktop)
 
 - `+` / `=` — Zoom in
