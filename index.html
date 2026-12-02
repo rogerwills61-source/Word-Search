@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-title" content="Word Search" />
   <meta name="description" content="Installable offline-first UK English Word Search PWA with zoomable grids, 8-direction puzzles, themed packs, Daily challenges, and fresh category discovery." />
   <title>Word Search</title>
-  <link rel="manifest" href="./manifest.json?v=1.0.0" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=1.0.0" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=1.0.0" />
+  <link rel="manifest" href="./manifest.json?v=1.0.1" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=1.0.1" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=1.0.1" />
   <style>
     /* ================================================================
-       Word Search v1.0.0 — Solid-Opaque Theme System & Viewport Fit
+       Word Search v1.0.1 — Solid-Opaque Theme System & Viewport Fit
        ================================================================ */
     :root {
       --vvh: 100dvh;
@@ -265,17 +265,23 @@
        ================================================================ */
     .hud {
       flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
       height: var(--hud-h);
       background: var(--bg-hud);
       color: var(--fg-hud);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 8px;
+      padding-top: 0;
+      padding-bottom: 0;
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
       gap: 6px;
       z-index: 30;
       box-shadow: var(--shadow-sm);
       user-select: none;
+      overflow: hidden;
     }
 
     .hud-left, .hud-right {
@@ -288,6 +294,10 @@
     .hud-left {
       flex: 1 1 auto;
       overflow: hidden;
+    }
+
+    .hud-right {
+      flex: 0 0 auto;
     }
 
     .hud-btn {
@@ -332,9 +342,12 @@
     }
     .puzzle-switcher:hover { background: rgba(255, 255, 255, 0.22); }
     .puzzle-switcher-title {
+      min-width: 0;
+      flex: 1 1 auto;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      text-align: left;
     }
     .puzzle-switcher-size {
       font-size: 11px;
@@ -658,24 +671,36 @@
         font-size: 12px;
       }
       .hud {
-        padding: 0 6px;
-        gap: 4px;
+        padding-left: max(5px, env(safe-area-inset-left));
+        padding-right: max(5px, env(safe-area-inset-right));
+        gap: 3px;
+      }
+      .hud-left, .hud-right {
+        gap: 3px;
       }
       .hud-btn {
-        height: 34px;
-        min-width: 34px;
-        padding: 0 7px;
-        font-size: 14px;
+        height: 32px;
+        min-width: 31px;
+        padding: 0 5px;
+        border-radius: 8px;
+        font-size: 13.5px;
       }
       .puzzle-switcher {
-        height: 34px;
-        padding: 0 8px;
-        font-size: 13px;
+        height: 32px;
+        padding: 0 6px;
+        gap: 4px;
+        border-radius: 8px;
+        font-size: 12.5px;
+      }
+      .puzzle-switcher-size {
+        font-size: 10px;
+        padding: 1px 5px;
       }
       .hud-pill {
-        height: 30px;
-        padding: 0 6px;
-        font-size: 12px;
+        height: 28px;
+        padding: 0 5px;
+        border-radius: 7px;
+        font-size: 11.5px;
       }
       .zoom-bar {
         right: 6px;
@@ -687,6 +712,37 @@
         min-width: 30px;
         padding: 0 6px;
         font-size: 12px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .hud {
+        padding-left: max(4px, env(safe-area-inset-left));
+        padding-right: max(4px, env(safe-area-inset-right));
+        gap: 2px;
+      }
+      .hud-left, .hud-right {
+        gap: 2px;
+      }
+      .hud-btn {
+        height: 31px;
+        min-width: 29px;
+        padding: 0 4px;
+        font-size: 13px;
+      }
+      .puzzle-switcher {
+        height: 31px;
+        padding: 0 5px;
+        gap: 3px;
+        font-size: 12px;
+      }
+      .puzzle-switcher-size {
+        display: none;
+      }
+      .hud-pill {
+        height: 27px;
+        padding: 0 4px;
+        font-size: 11px;
       }
     }
 
@@ -1303,7 +1359,7 @@
         </div>
       </div>
       <div class="menu-footer">
-        <span>Word Search v1.0.0</span>
+        <span>Word Search v1.0.1</span>
         <span id="onlineStatusLabel">Offline Ready</span>
       </div>
     </div>
@@ -1534,7 +1590,7 @@
     </div>
   </div>
 
-  <script src="./wordlists.js?v=1.0.0"></script>
+  <script src="./wordlists.js?v=1.0.1"></script>
   <script>
   (function () {
     'use strict';
@@ -1542,7 +1598,7 @@
     /* ================================================================
        1. Constants, Persistence Keys & Defaults
        ================================================================ */
-    const APP_VERSION = '1.0.0';
+    const APP_VERSION = '1.0.1';
     const KEYS = {
       ACTIVE: 'ws_active_puzzle_v1',
       STATS: 'ws_stats_v1',
@@ -3721,7 +3777,7 @@
       // Register offline Service Worker
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js?v=1.0.0').catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=1.0.1').catch(() => {});
         });
       }
 

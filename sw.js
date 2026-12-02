@@ -1,5 +1,5 @@
-/* Word Search PWA Service Worker (v1.0.0) */
-const CACHE_NAME = 'word-search-pwa-v1.0.0';
+/* Word Search PWA Service Worker (v1.0.1) */
+const CACHE_NAME = 'word-search-pwa-v1.0.1';
 const CORE_ASSETS = [
   './',
   './index.html',
