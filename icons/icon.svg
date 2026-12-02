@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d5c55"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#093f3b"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f3ede0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#042421" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <!-- Subtle outer highlight ring -->
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#34d399" stroke-opacity="0.22" stroke-width="4"/>
+  <!-- Warm ivory puzzle card -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="64" width="384" height="384" rx="52" fill="url(#cardGrad)" stroke="#d9cfba" stroke-width="4"/>
+  </g>
+  <!-- Subtle 3x3 grid lines -->
+  <g stroke="#e4dccb" stroke-width="3">
+    <line x1="196" y1="92" x2="196" y2="420"/>
+    <line x1="316" y1="92" x2="316" y2="420"/>
+    <line x1="92" y1="196" x2="420" y2="196"/>
+    <line x1="92" y1="316" x2="420" y2="316"/>
+  </g>
+  <!-- Highlight capsule: SEA vertical (col 0: x=142, y=142..370) -->
+  <line x1="142" y1="142" x2="142" y2="370" stroke="#14b8a6" stroke-opacity="0.40" stroke-width="74" stroke-linecap="round"/>
+  <!-- Highlight capsule: SKY horizontal (row 0: x=142..370, y=142) -->
+  <line x1="142" y1="142" x2="370" y2="142" stroke="#f59e0b" stroke-opacity="0.52" stroke-width="74" stroke-linecap="round"/>
+  <!-- Crisp 3x3 letters -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="64" text-anchor="middle" dominant-baseline="central">
+    <!-- Row 0: S K Y -->
+    <text x="142" y="144" fill="#0f2926">S</text>
+    <text x="256" y="144" fill="#0f2926">K</text>
+    <text x="370" y="144" fill="#0f2926">Y</text>
+    <!-- Row 1: E R N -->
+    <text x="142" y="258" fill="#0f2926">E</text>
+    <text x="256" y="258" fill="#6b7280">R</text>
+    <text x="370" y="258" fill="#6b7280">N</text>
+    <!-- Row 2: A T L -->
+    <text x="142" y="372" fill="#0f2926">A</text>
+    <text x="256" y="372" fill="#6b7280">T</text>
+    <text x="370" y="372" fill="#6b7280">L</text>
+  </g>
+</svg>

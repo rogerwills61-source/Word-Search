@@ -1,0 +1,3738 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="emerald" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Word Search" />
+  <meta name="description" content="Installable offline-first UK English Word Search PWA with zoomable grids, 8-direction puzzles, themed packs, Daily challenges, and fresh category discovery." />
+  <title>Word Search</title>
+  <link rel="manifest" href="./manifest.json?v=1.0.0" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=1.0.0" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=1.0.0" />
+  <style>
+    /* ================================================================
+       Word Search v1.0.0 — Solid-Opaque Theme System & Viewport Fit
+       ================================================================ */
+    :root {
+      --vvh: 100dvh;
+      --vvw: 100vw;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-grid: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.16);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.24);
+      --hud-h: 54px;
+      --pill-opacity: 0.42;
+      --live-pill-opacity: 0.46;
+    }
+
+    /* Palette 1: Botanical Emerald (Default) */
+    html[data-theme="emerald"][data-mode="light"] {
+      --bg-app: #eff5f2;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e3eee9;
+      --bg-hud: #0f6860;
+      --fg-hud: #ffffff;
+      --bg-grid: #fffdf8;
+      --grid-line: #e4ded0;
+      --fg-main: #102a27;
+      --fg-muted: #4b6965;
+      --border: #c9dbd4;
+      --accent: #0f766e;
+      --accent-hover: #0b5d57;
+      --accent-fg: #ffffff;
+      --accent-soft: #d5f0eb;
+      --danger: #c83333;
+      --danger-fg: #ffffff;
+      --badge-new: #d97706;
+      --beacon: #f59e0b;
+      --pill-live: #0f766e;
+      --backdrop: rgba(8, 28, 26, 0.56);
+    }
+    html[data-theme="emerald"][data-mode="dark"] {
+      --bg-app: #0a1817;
+      --bg-surface: #122624;
+      --bg-surface-alt: #193431;
+      --bg-hud: #0d2b28;
+      --fg-hud: #eefaf8;
+      --bg-grid: #112220;
+      --grid-line: #1f3c38;
+      --fg-main: #eaf6f4;
+      --fg-muted: #93b7b2;
+      --border: #244642;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-fg: #06211e;
+      --accent-soft: #173d38;
+      --danger: #e05252;
+      --danger-fg: #ffffff;
+      --badge-new: #f59e0b;
+      --beacon: #fbbf24;
+      --pill-live: #2dd4bf;
+      --pill-opacity: 0.48;
+      --live-pill-opacity: 0.50;
+      --backdrop: rgba(0, 0, 0, 0.72);
+    }
+
+    /* Palette 2: Broadsheet Ink */
+    html[data-theme="broadsheet"][data-mode="light"] {
+      --bg-app: #efede8;
+      --bg-surface: #fcfbf8;
+      --bg-surface-alt: #e4e1d9;
+      --bg-hud: #1f2328;
+      --fg-hud: #faf9f5;
+      --bg-grid: #ffffff;
+      --grid-line: #dedad0;
+      --fg-main: #17191c;
+      --fg-muted: #585d64;
+      --border: #cdc8bc;
+      --accent: #24292f;
+      --accent-hover: #0d1117;
+      --accent-fg: #ffffff;
+      --accent-soft: #e2e5e9;
+      --danger: #b91c1c;
+      --danger-fg: #ffffff;
+      --badge-new: #b45309;
+      --beacon: #d97706;
+      --pill-live: #3b82f6;
+      --backdrop: rgba(15, 17, 20, 0.56);
+    }
+    html[data-theme="broadsheet"][data-mode="dark"] {
+      --bg-app: #121417;
+      --bg-surface: #1b1f24;
+      --bg-surface-alt: #252b32;
+      --bg-hud: #181c21;
+      --fg-hud: #f3f4f6;
+      --bg-grid: #16191e;
+      --grid-line: #2a3038;
+      --fg-main: #f3f4f6;
+      --fg-muted: #9ca3af;
+      --border: #333a44;
+      --accent: #d1d5db;
+      --accent-hover: #f3f4f6;
+      --accent-fg: #111827;
+      --accent-soft: #2c333d;
+      --danger: #ef4444;
+      --danger-fg: #ffffff;
+      --badge-new: #f59e0b;
+      --beacon: #fbbf24;
+      --pill-live: #60a5fa;
+      --pill-opacity: 0.48;
+      --live-pill-opacity: 0.50;
+      --backdrop: rgba(0, 0, 0, 0.75);
+    }
+
+    /* Palette 3: Slate & Cobalt */
+    html[data-theme="cobalt"][data-mode="light"] {
+      --bg-app: #edf2f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #dfe8f4;
+      --bg-hud: #1d4ed8;
+      --fg-hud: #ffffff;
+      --bg-grid: #fdfeff;
+      --grid-line: #dae3f0;
+      --fg-main: #0f172a;
+      --fg-muted: #475569;
+      --border: #c2d1e5;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-fg: #ffffff;
+      --accent-soft: #dbeafe;
+      --danger: #dc2626;
+      --danger-fg: #ffffff;
+      --badge-new: #d97706;
+      --beacon: #f59e0b;
+      --pill-live: #2563eb;
+      --backdrop: rgba(15, 23, 42, 0.56);
+    }
+    html[data-theme="cobalt"][data-mode="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #131d33;
+      --bg-surface-alt: #1b2946;
+      --bg-hud: #101b36;
+      --fg-hud: #eff6ff;
+      --bg-grid: #0f172a;
+      --grid-line: #233354;
+      --fg-main: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --border: #2a3c60;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-fg: #081226;
+      --accent-soft: #1e325c;
+      --danger: #f87171;
+      --danger-fg: #1f0707;
+      --badge-new: #fbbf24;
+      --beacon: #fbbf24;
+      --pill-live: #60a5fa;
+      --pill-opacity: 0.48;
+      --live-pill-opacity: 0.50;
+      --backdrop: rgba(0, 0, 0, 0.74);
+    }
+
+    /* Palette 4: Warm Parchment */
+    html[data-theme="parchment"][data-mode="light"] {
+      --bg-app: #f3ece0;
+      --bg-surface: #fcf8f0;
+      --bg-surface-alt: #e9decb;
+      --bg-hud: #6e3f1d;
+      --fg-hud: #fff9f0;
+      --bg-grid: #fffdf7;
+      --grid-line: #e4d8c3;
+      --fg-main: #2d1e12;
+      --fg-muted: #6c5340;
+      --border: #d5c5ab;
+      --accent: #9a5220;
+      --accent-hover: #7c4016;
+      --accent-fg: #ffffff;
+      --accent-soft: #f3e0cd;
+      --danger: #b91c1c;
+      --danger-fg: #ffffff;
+      --badge-new: #b45309;
+      --beacon: #d97706;
+      --pill-live: #b45309;
+      --backdrop: rgba(32, 20, 10, 0.56);
+    }
+    html[data-theme="parchment"][data-mode="dark"] {
+      --bg-app: #19130e;
+      --bg-surface: #251d16;
+      --bg-surface-alt: #33281e;
+      --bg-hud: #2c1e13;
+      --fg-hud: #fdf5e8;
+      --bg-grid: #201912;
+      --grid-line: #3b2f24;
+      --fg-main: #f7eedf;
+      --fg-muted: #bfa992;
+      --border: #46372a;
+      --accent: #e09145;
+      --accent-hover: #f0a860;
+      --accent-fg: #211408;
+      --accent-soft: #3d2c1c;
+      --danger: #ef4444;
+      --danger-fg: #ffffff;
+      --badge-new: #fbbf24;
+      --beacon: #fbbf24;
+      --pill-live: #f59e0b;
+      --pill-opacity: 0.48;
+      --live-pill-opacity: 0.50;
+      --backdrop: rgba(0, 0, 0, 0.74);
+    }
+
+    /* Hardened standalone PWA Install button hiding */
+    @media (display-mode: standalone),
+           (display-mode: fullscreen),
+           (display-mode: minimal-ui),
+           (display-mode: window-controls-overlay) {
+      #menuInstallBtn {
+        display: none !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: var(--vvh);
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--fg-main);
+      font-family: var(--font-sans);
+      overscroll-behavior: none;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: var(--vvh);
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+
+    /* ================================================================
+       Streamlined Top HUD (100% Solid Opaque)
+       ================================================================ */
+    .hud {
+      flex: 0 0 auto;
+      height: var(--hud-h);
+      background: var(--bg-hud);
+      color: var(--fg-hud);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      gap: 6px;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+    }
+
+    .hud-left, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .hud-left {
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+
+    .hud-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--fg-hud);
+      border-radius: 10px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .hud-btn:active { transform: scale(0.95); }
+    .hud-btn.muted { opacity: 0.56; }
+
+    .puzzle-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.13);
+      color: var(--fg-hud);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      overflow: hidden;
+    }
+    .puzzle-switcher:hover { background: rgba(255, 255, 255, 0.22); }
+    .puzzle-switcher-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .puzzle-switcher-size {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hud-pill.hidden { display: none; }
+
+    /* ================================================================
+       Dual-Zone Play Workspace (Grid Stage + Word List)
+       ================================================================ */
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .grid-stage {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .grid-stage.pan-mode {
+      cursor: grab;
+    }
+    .grid-stage.pan-mode.panning {
+      cursor: grabbing;
+    }
+
+    .grid-transform {
+      position: relative;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .grid-transform.smooth-pan {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .grid-surface {
+      position: relative;
+      background: var(--bg-grid);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .grid-cells {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-grid);
+      font-weight: 800;
+      color: var(--fg-main);
+      line-height: 1;
+      border-right: 1px solid var(--grid-line);
+      border-bottom: 1px solid var(--grid-line);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .cell.anchor-cell::after {
+      content: '';
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      pointer-events: none;
+    }
+
+    .cell.hint-beacon::after {
+      content: '';
+      position: absolute;
+      inset: 5%;
+      border-radius: 50%;
+      border: 3px solid var(--beacon);
+      animation: beaconPulse 1.15s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { transform: scale(1.12); opacity: 0.85; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    }
+
+    /* Live Word Preview Pill (Solid Opaque) */
+    .live-preview {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 15;
+      background: var(--bg-hud);
+      color: var(--fg-hud);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-preview.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating Solid-Opaque Zoom Bar */
+    .zoom-bar {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 14;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .zoom-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--fg-main);
+      height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease;
+    }
+    .zoom-btn:hover { background: var(--bg-surface-alt); }
+    .zoom-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .zoom-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* Word List Panel */
+    .word-panel {
+      flex: 0 0 280px;
+      min-width: 235px;
+      max-width: 315px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .word-panel-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
+    }
+
+    .word-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .word-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: default;
+      transition: transform 0.14s ease, opacity 0.18s ease, background 0.18s ease;
+    }
+    .word-chip.hinted {
+      border-color: var(--beacon);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--beacon);
+    }
+    .word-chip.found {
+      cursor: pointer;
+      opacity: 0.58;
+      background: var(--bg-surface);
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+    .word-chip.found:hover {
+      opacity: 0.9;
+    }
+    .word-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Portrait & Narrow Viewports */
+    @media (max-width: 820px), (orientation: portrait) and (max-width: 1024px) {
+      .workspace {
+        flex-direction: column;
+        padding: 7px;
+        gap: 7px;
+      }
+      .grid-stage {
+        flex: 1 1 62%;
+      }
+      .word-panel {
+        flex: 0 1 36%;
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+      }
+      .word-panel-header {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .word-list {
+        padding: 6px 8px;
+        gap: 5px;
+      }
+      .word-chip {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      .hud {
+        padding: 0 6px;
+        gap: 4px;
+      }
+      .hud-btn {
+        height: 34px;
+        min-width: 34px;
+        padding: 0 7px;
+        font-size: 14px;
+      }
+      .puzzle-switcher {
+        height: 34px;
+        padding: 0 8px;
+        font-size: 13px;
+      }
+      .hud-pill {
+        height: 30px;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+      .zoom-bar {
+        right: 6px;
+        bottom: 6px;
+        padding: 3px;
+      }
+      .zoom-btn {
+        height: 30px;
+        min-width: 30px;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+    }
+
+    /* ================================================================
+       Toast Notification (Solid Opaque)
+       ================================================================ */
+    .toast-host {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 90;
+      pointer-events: none;
+      max-width: calc(var(--vvw) - 24px);
+    }
+    .toast {
+      background: var(--bg-hud);
+      color: var(--fg-hud);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================================================================
+       Modals & Drawers (100% Solid Opaque + visualViewport Clamped)
+       ================================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      width: var(--vvw);
+      height: var(--vvh);
+      background: var(--backdrop);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-backdrop.drawer-mode {
+      justify-content: flex-start;
+      align-items: stretch;
+      padding: 0;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      color: var(--fg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: min(520px, calc(var(--vvw) - 24px));
+      max-height: calc(var(--vvh) - 24px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-card.compact {
+      width: min(400px, calc(var(--vvw) - 24px));
+    }
+
+    .drawer-card {
+      background: var(--bg-surface);
+      color: var(--fg-main);
+      border-right: 1px solid var(--border);
+      width: min(300px, calc(var(--vvw) - 36px));
+      height: var(--vvh);
+      max-height: var(--vvh);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .close-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-btn:hover { background: var(--accent-soft); }
+
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Lean Main Menu Items */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-item {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+    .menu-item:hover { background: var(--accent-soft); }
+    .menu-item.primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .menu-item.primary:hover { background: var(--accent-hover); }
+    .menu-item.hidden { display: none; }
+
+    .menu-footer {
+      flex: 0 0 auto;
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 12px;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Buttons & Form Controls */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s ease, transform 0.08s ease;
+    }
+    .btn:hover { background: var(--accent-soft); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-danger {
+      background: var(--danger);
+      color: var(--danger-fg);
+      border-color: var(--danger);
+    }
+    .btn-danger:hover { filter: brightness(1.08); }
+
+    /* Mode Tabs & Chips */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
+      margin: 10px 0 6px;
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .size-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 10px;
+      padding: 8px 4px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .size-btn strong { font-size: 13px; }
+    .size-btn span { font-size: 11px; color: var(--fg-muted); }
+    .size-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .size-btn.active span { color: var(--accent-fg); opacity: 0.88; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+    .toggle-row label {
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-muted);
+      margin-top: 2px;
+    }
+    .switch {
+      width: 44px;
+      height: 24px;
+      appearance: none;
+      background: var(--border);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.16s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .switch:checked { background: var(--accent); }
+    .switch:checked::after { transform: translateX(20px); }
+
+    .text-input, .text-area {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-grid);
+      color: var(--fg-main);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .text-area {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .cat-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-toolbar .text-input {
+      flex: 1 1 160px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    @media (max-width: 460px) {
+      .category-grid { grid-template-columns: 1fr; }
+    }
+    .cat-card {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cat-card:hover { background: var(--accent-soft); }
+    .cat-card.selected {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .cat-card-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .cat-card-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--badge-new);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .cat-count {
+      font-size: 11px;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+
+    .info-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .info-box p { margin: 0 0 8px; }
+    .info-box p:last-child { margin-bottom: 0; }
+
+    /* Statistics Grid */
+    .stat-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      margin-top: 2px;
+    }
+
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .stat-table th, .stat-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    /* Palette Swatches */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .palette-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--fg-main);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .palette-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    /* Completion Celebration */
+    .win-banner {
+      text-align: center;
+      padding: 6px 0 12px;
+    }
+    .win-emoji { font-size: 42px; line-height: 1.1; }
+    .win-heading { margin: 6px 0 4px; font-size: 21px; font-weight: 800; }
+    .win-sub { margin: 0; font-size: 14px; color: var(--fg-muted); }
+
+    /* Hidden iOS Safari switch fallback for haptics */
+    .ios-haptic-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      left: -9999px;
+      top: -9999px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Streamlined Top HUD -->
+    <header class="hud" role="banner">
+      <div class="hud-left">
+        <button class="hud-btn" id="menuBtn" type="button" aria-label="Open menu" title="Menu">☰</button>
+        <button class="puzzle-switcher" id="switcherBtn" type="button" title="Change puzzle or category">
+          <span id="hudIcon">🦊</span>
+          <span class="puzzle-switcher-title" id="hudTitle">Word Search</span>
+          <span class="puzzle-switcher-size" id="hudSize">14×14</span>
+        </button>
+      </div>
+      <div class="hud-right">
+        <div class="hud-pill" id="foundBadge" title="Words found">0/15</div>
+        <div class="hud-pill" id="timerBadge" title="Elapsed solve time">00:00</div>
+        <button class="hud-btn" id="hintBtn" type="button" aria-label="Hint" title="Hint (H): pulse first letter, tap again to reveal">💡</button>
+        <button class="hud-btn" id="soundBtn" type="button" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        <button class="hud-btn" id="hapticsBtn" type="button" aria-label="Toggle haptics" title="Toggle mobile haptics">📳</button>
+      </div>
+    </header>
+
+    <!-- Main Dual-Zone Workspace -->
+    <main class="workspace" id="workspace">
+      <section class="grid-stage" id="gridStage" aria-label="Word search letter grid">
+        <div class="live-preview" id="livePreview" aria-live="polite"></div>
+        <div class="grid-transform" id="gridTransform">
+          <div class="grid-surface" id="gridSurface">
+            <svg class="grid-svg" id="gridSvg" aria-hidden="true"></svg>
+            <div class="grid-cells" id="gridCells"></div>
+          </div>
+        </div>
+        <div class="zoom-bar" id="zoomBar" role="toolbar" aria-label="Grid zoom and pan controls">
+          <button class="zoom-btn" id="zoomOutBtn" type="button" title="Zoom out (-)" aria-label="Zoom out">−</button>
+          <button class="zoom-btn" id="zoomFitBtn" type="button" title="Fit entire grid (0)" aria-label="Fit entire grid">Fit</button>
+          <button class="zoom-btn" id="zoomInBtn" type="button" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          <span class="zoom-divider" aria-hidden="true"></span>
+          <button class="zoom-btn" id="panToggleBtn" type="button" title="Toggle 1-finger Pan Mode (P)" aria-label="Toggle Pan Mode">✋</button>
+        </div>
+      </section>
+
+      <aside class="word-panel" aria-label="Words to find">
+        <div class="word-panel-header">
+          <span>Words to Find</span>
+          <span id="remainingLabel">15 left</span>
+        </div>
+        <div class="word-list" id="wordList"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="toast-host" aria-live="polite">
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- Hidden iOS tactile switch fallback -->
+  <div class="ios-haptic-wrap" aria-hidden="true">
+    <label for="iosHapticSwitch">Haptic</label>
+    <input type="checkbox" id="iosHapticSwitch" switch />
+  </div>
+
+  <!-- ================================================================
+       Lean Main Menu Drawer
+       ================================================================ -->
+  <div class="modal-backdrop drawer-mode" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuHeading">
+    <div class="drawer-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="menuHeading">🔍 Word Search</h2>
+        <button class="close-btn" type="button" data-close="menuModal" aria-label="Close menu">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="menu-list">
+          <button class="menu-item primary" id="menuNewBtn" type="button">✨ New Puzzle</button>
+          <button class="menu-item" id="menuResumeBtn" type="button">▶️ Resume Puzzle</button>
+          <button class="menu-item" id="menuRestartBtn" type="button">🔄 Restart Puzzle</button>
+          <button class="menu-item" id="menuStatsBtn" type="button">📊 Statistics</button>
+          <button class="menu-item" id="menuHelpBtn" type="button">❓ How to Play</button>
+          <button class="menu-item" id="menuAppearanceBtn" type="button">🎨 Appearance</button>
+          <button class="menu-item" id="menuInstallBtn" type="button">📲 Install App</button>
+        </div>
+      </div>
+      <div class="menu-footer">
+        <span>Word Search v1.0.0</span>
+        <span id="onlineStatusLabel">Offline Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       New Puzzle Modal (4 Modes + Grid Sizes + Fresh Discovery)
+       ================================================================ -->
+  <div class="modal-backdrop" id="newPuzzleModal" role="dialog" aria-modal="true" aria-labelledby="newPuzzleHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="newPuzzleHeading">✨ New Puzzle</h2>
+        <button class="close-btn" type="button" data-close="newPuzzleModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-mode-tab="themed" role="tab">Themed</button>
+          <button class="tab-btn" type="button" data-mode-tab="mixed" role="tab">Mixed UK</button>
+          <button class="tab-btn" type="button" data-mode-tab="daily" role="tab">Daily</button>
+          <button class="tab-btn" type="button" data-mode-tab="custom" role="tab">Custom</button>
+        </div>
+
+        <!-- Size & Direction Options (hidden on Daily tab) -->
+        <div id="sizeDirectionSection">
+          <div class="section-label">Grid Size</div>
+          <div class="size-grid" id="sizeGrid">
+            <button class="size-btn" type="button" data-size="small"><strong>Small</strong><span>10×10 · 10w</span></button>
+            <button class="size-btn active" type="button" data-size="medium"><strong>Medium</strong><span>14×14 · 15w</span></button>
+            <button class="size-btn" type="button" data-size="large"><strong>Large</strong><span>18×18 · 22w</span></button>
+            <button class="size-btn" type="button" data-size="jumbo"><strong>Jumbo</strong><span>22×22 · 30w</span></button>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <label for="relaxedToggle">Relaxed Mode (Forward-Only)</label>
+              <span class="toggle-sub">Default uses all 8 directions (forwards, backwards, up, down &amp; diagonals)</span>
+            </div>
+            <input class="switch" type="checkbox" id="relaxedToggle" />
+          </div>
+        </div>
+
+        <!-- Tab 1: Themed Categories -->
+        <div id="paneThemed">
+          <div class="cat-toolbar">
+            <input class="text-input" type="search" id="catSearchInput" placeholder="Filter categories..." autocomplete="off" />
+            <button class="btn" id="randomThemeBtn" type="button" title="Pick a random category">🎲 Random</button>
+            <button class="btn" id="discoverBtn" type="button" title="Fetch a brand-new UK English category online">🌐 Discover</button>
+          </div>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+
+        <!-- Tab 2: Mixed UK English -->
+        <div id="paneMixed" style="display:none;">
+          <div class="info-box">
+            <p><strong>Mixed UK English</strong> draws a fresh assortment of everyday British English words across all 30 built-in categories, the bonus UK vocabulary pool, and any discovered online categories.</p>
+            <p id="mixedPoolInfo">Untouched and least-recently-used words are always prioritised first so puzzles stay fresh.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Daily Puzzle -->
+        <div id="paneDaily" style="display:none;">
+          <div class="info-box">
+            <p><strong>Daily Puzzle (<span id="dailyDateLabel"></span>)</strong></p>
+            <p>A deterministic <strong>Medium (14×14, 15 words, all 8 directions)</strong> challenge seeded to today's date. Complete it to build your Daily Streak.</p>
+            <p id="dailyStatusText" style="font-weight:700;"></p>
+          </div>
+        </div>
+
+        <!-- Tab 4: Custom Word List -->
+        <div id="paneCustom" style="display:none;">
+          <div class="section-label">Puzzle Title (Optional)</div>
+          <input class="text-input" type="text" id="customTitleInput" placeholder="e.g. Family Names or Holiday Words" maxlength="40" style="margin-bottom:8px;" />
+          <div class="section-label">Your Words (3–18 letters, separated by commas or new lines)</div>
+          <textarea class="text-area" id="customWordsInput" placeholder="Enter at least 3 words...&#10;CORNWALL&#10;HONEYBEE&#10;LIGHTHOUSE&#10;MACKEREL"></textarea>
+          <p id="customHintNote" style="font-size:12px; color:var(--fg-muted); margin:6px 0 0;">Grid automatically expands if a word is longer than the chosen size.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" type="button" data-close="newPuzzleModal">Cancel</button>
+        <button class="btn btn-primary" id="startPuzzleBtn" type="button">Generate Puzzle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Statistics Modal (Persistent & Resettable)
+       ================================================================ -->
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="statsHeading">📊 Statistics</h2>
+        <button class="close-btn" type="button" data-close="statsModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="statsBody"></div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="btn btn-danger" id="openResetStatsBtn" type="button">Reset Statistics</button>
+        <button class="btn btn-primary" type="button" data-close="statsModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Statistics Confirmation Modal -->
+  <div class="modal-backdrop" id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetConfirmHeading">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 class="modal-title" id="resetConfirmHeading">⚠️ Reset Statistics?</h2>
+        <button class="close-btn" type="button" data-close="resetConfirmModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0; line-height:1.5;">This will permanently clear your solved counts, solve times, clean solves, and Daily streaks. Your active puzzle, discovered offline categories, and Appearance settings will stay untouched.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" type="button" data-close="resetConfirmModal">Cancel</button>
+        <button class="btn btn-danger" id="confirmResetStatsBtn" type="button">Yes, Reset Stats</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Appearance Modal (Light/Dark + 4 Solid-Opaque Palettes + Timer)
+       ================================================================ -->
+  <div class="modal-backdrop" id="appearanceModal" role="dialog" aria-modal="true" aria-labelledby="appearanceHeading">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 class="modal-title" id="appearanceHeading">🎨 Appearance</h2>
+        <button class="close-btn" type="button" data-close="appearanceModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="toggle-row">
+          <div>
+            <label for="darkModeToggle">Dark Mode</label>
+            <span class="toggle-sub">High-contrast dark surfaces for evening play</span>
+          </div>
+          <input class="switch" type="checkbox" id="darkModeToggle" />
+        </div>
+
+        <div class="section-label">Colour Palette</div>
+        <div class="palette-grid" id="paletteGrid">
+          <button class="palette-btn" type="button" data-palette="emerald"><span class="swatch" style="background:#0f766e;"></span>Botanical Emerald</button>
+          <button class="palette-btn" type="button" data-palette="broadsheet"><span class="swatch" style="background:#24292f;"></span>Broadsheet Ink</button>
+          <button class="palette-btn" type="button" data-palette="cobalt"><span class="swatch" style="background:#1d4ed8;"></span>Slate &amp; Cobalt</button>
+          <button class="palette-btn" type="button" data-palette="parchment"><span class="swatch" style="background:#8a4f24;"></span>Warm Parchment</button>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <label for="showTimerToggle">Show Timer in HUD</label>
+            <span class="toggle-sub">Timer auto-pauses when switching apps or opening menus</span>
+          </div>
+          <input class="switch" type="checkbox" id="showTimerToggle" />
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="btn" id="resetAppearanceBtn" type="button">Reset Defaults</button>
+        <button class="btn btn-primary" type="button" data-close="appearanceModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       How to Play Modal
+       ================================================================ -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="helpHeading">❓ How to Play</h2>
+        <button class="close-btn" type="button" data-close="helpModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box" style="margin-bottom:10px;">
+          <p><strong>Finding Words:</strong> Words can run in all <strong>8 directions</strong> — forwards, backwards, upwards, downwards, and diagonally (or forwards-only in Relaxed mode).</p>
+          <p><strong>Two Easy Ways to Select:</strong></p>
+          <p>• <strong>Swipe / Drag:</strong> Drag a finger or mouse straight across the letters of a word.</p>
+          <p>• <strong>Tap-Start → Tap-End:</strong> Tap the first letter to set an anchor ring, then tap the last letter — ideal on zoomed Large and Jumbo grids.</p>
+        </div>
+        <div class="info-box" style="margin-bottom:10px;">
+          <p><strong>Zoom &amp; Pan:</strong> Every puzzle opens fitted cleanly to the full grid. Pinch with 2 fingers, scroll your mouse wheel, or use the floating <strong>− / Fit / +</strong> buttons to zoom up to 3.2×. Pan with 2 fingers, right/middle-click drag, or toggle <strong>✋ Pan Mode</strong> for one-handed panning.</p>
+          <p><strong>Two-Stage Hints (💡):</strong> First tap pulses the starting letter of an unfound word (and pans it into view if zoomed). Tap <strong>💡</strong> again to reveal the full word.</p>
+          <p><strong>Crossed-Off Word List:</strong> Found words are crossed off and sink to the bottom automatically. Tap any found word to highlight and focus it on the grid.</p>
+        </div>
+        <div class="info-box">
+          <p><strong>Freshness &amp; Offline Play:</strong> All 30 UK English categories work 100% offline, and the app tracks used words so puzzles stay fresh. When online, it automatically discovers a new themed category every 24 hours (or via <strong>🌐 Discover</strong>) and saves it permanently offline.</p>
+          <p><strong>Desktop Keys:</strong> <code>+</code> / <code>-</code> zoom, <code>0</code> fit grid, <code>H</code> hint, <code>P</code> pan mode, <code>Esc</code> cancel or close.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" type="button" data-close="helpModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Install App Modal (Platform-Aware Fallback)
+       ================================================================ -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installHeading">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 class="modal-title" id="installHeading">📲 Install Word Search</h2>
+        <button class="close-btn" type="button" data-close="installModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="installModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" type="button" data-close="installModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       Puzzle Complete Celebration Modal
+       ================================================================ -->
+  <div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winHeading">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 class="modal-title" id="winHeading">🎉 Puzzle Complete!</h2>
+        <button class="close-btn" type="button" data-close="winModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="win-banner">
+          <div class="win-emoji" id="winEmoji">🏆</div>
+          <div class="win-heading" id="winTitle">All Words Found!</div>
+          <p class="win-sub" id="winSub"></p>
+        </div>
+        <div class="stat-kpis" id="winKpis"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="btn" type="button" data-close="winModal">Inspect Grid</button>
+        <button class="btn btn-primary" id="winNextBtn" type="button">Play Another</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./wordlists.js?v=1.0.0"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* ================================================================
+       1. Constants, Persistence Keys & Defaults
+       ================================================================ */
+    const APP_VERSION = '1.0.0';
+    const KEYS = {
+      ACTIVE: 'ws_active_puzzle_v1',
+      STATS: 'ws_stats_v1',
+      PREFS: 'ws_prefs_v1',
+      HISTORY: 'ws_word_history_v1',
+      SIGS: 'ws_puzzle_sigs_v1',
+      DYNAMIC_CATS: 'ws_dynamic_categories_v1',
+      ONLINE_META: 'ws_online_meta_v1',
+      PWA_INSTALLED: 'ws_pwa_installed_v1'
+    };
+
+    const SIZE_PRESETS = {
+      small:  { key: 'small',  label: 'Small',  rows: 10, cols: 10, wordCount: 10, maxLen: 9  },
+      medium: { key: 'medium', label: 'Medium', rows: 14, cols: 14, wordCount: 15, maxLen: 12 },
+      large:  { key: 'large',  label: 'Large',  rows: 18, cols: 18, wordCount: 22, maxLen: 12 },
+      jumbo:  { key: 'jumbo',  label: 'Jumbo',  rows: 22, cols: 22, wordCount: 30, maxLen: 12 }
+    };
+
+    const ALL_DIRS = [
+      { dr: 0,  dc: 1,  name: 'E'  },
+      { dr: 0,  dc: -1, name: 'W'  },
+      { dr: 1,  dc: 0,  name: 'S'  },
+      { dr: -1, dc: 0,  name: 'N'  },
+      { dr: 1,  dc: 1,  name: 'SE' },
+      { dr: -1, dc: -1, name: 'NW' },
+      { dr: 1,  dc: -1, name: 'SW' },
+      { dr: -1, dc: 1,  name: 'NE' }
+    ];
+    const RELAXED_DIRS = [
+      { dr: 0, dc: 1, name: 'E'  },
+      { dr: 1, dc: 0, name: 'S'  },
+      { dr: 1, dc: 1, name: 'SE' }
+    ];
+
+    // 10 harmonious highlighter pill colours (distinct & readable behind bold letters)
+    const PILL_COLOURS_LIGHT = [
+      '#14b8a6', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6',
+      '#10b981', '#f97316', '#06b6d4', '#ef4444', '#84cc16'
+    ];
+    const PILL_COLOURS_DARK = [
+      '#2dd4bf', '#fbbf24', '#60a5fa', '#f472b6', '#a78bfa',
+      '#34d399', '#fb923c', '#22d3ee', '#f87171', '#a3e635'
+    ];
+
+    // Natural English letter distribution for filler cells
+    const FILLER_BAG = 'EEEEEEEEEEEEAAAAAAAAAIIIIIIIIIOOOOOOOONNNNNNRRRRRRTTTTTTLLLLSSSSUUUUDDDDGGGBBCCMMPPFFHHVVWWYYKJXQZ';
+
+    const DEFAULT_PREFS = {
+      theme: 'emerald',
+      mode: 'light',
+      showTimer: true,
+      sound: true,
+      haptics: true,
+      lastModeTab: 'themed',
+      lastSize: 'medium',
+      lastCategoryId: 'british-wildlife',
+      relaxedOnly: false
+    };
+
+    const DEFAULT_STATS = {
+      solvedCount: 0,
+      totalWordsFound: 0,
+      cleanSolves: 0,
+      dailyStreak: 0,
+      bestDailyStreak: 0,
+      lastDailySolved: null,
+      completedDailyDates: [],
+      bySize: {
+        small:  { solved: 0, bestMs: null, totalMs: 0 },
+        medium: { solved: 0, bestMs: null, totalMs: 0 },
+        large:  { solved: 0, bestMs: null, totalMs: 0 },
+        jumbo:  { solved: 0, bestMs: null, totalMs: 0 }
+      }
+    };
+
+    const LEXICON = window.WS_LEXICON || {
+      categories: [],
+      extraMixedWords: [],
+      onlineSeeds: [],
+      usToUk: {},
+      stopWords: [],
+      blocklist: []
+    };
+
+    /* ================================================================
+       2. Safe Storage Helpers & Global Runtime State
+       ================================================================ */
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return typeof fallback === 'function' ? fallback() : JSON.parse(JSON.stringify(fallback));
+        return JSON.parse(raw);
+      } catch (_) {
+        return typeof fallback === 'function' ? fallback() : JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    let prefs = Object.assign({}, DEFAULT_PREFS, loadJSON(KEYS.PREFS, DEFAULT_PREFS));
+    let stats = normaliseStats(loadJSON(KEYS.STATS, DEFAULT_STATS));
+    let wordHistory = loadJSON(KEYS.HISTORY, {});
+    let puzzleSigs = loadJSON(KEYS.SIGS, []);
+    let dynamicCategories = loadJSON(KEYS.DYNAMIC_CATS, []);
+    let onlineMeta = loadJSON(KEYS.ONLINE_META, { lastAutoFetchAt: 0, lastManualFetchAt: 0, usedSeedIds: [] });
+    let puzzle = null;
+
+    // Viewport, Zoom & Pointer Gesture State
+    let baseGridPx = 320;
+    let zoom = 1.0;
+    let panX = 0;
+    let panY = 0;
+    let panMode = false;
+
+    const activePointers = new Map();
+    let gestureMode = 'idle'; // 'idle' | 'select' | 'pan' | 'pinch'
+    let dragStartCell = null;
+    let dragEndCell = null;
+    let dragStartClient = null;
+    let dragMoved = false;
+    let panLastClient = null;
+    let pinchPrevDist = 0;
+    let pinchPrevMid = null;
+    let tapAnchor = null;
+
+    // Two-stage hint tracking
+    let activeHint = null; // { wordIndex: number }
+
+    // Timer state
+    let timerInterval = null;
+    let lastTickMs = 0;
+    let openModalStack = [];
+
+    // PWA Install state
+    let deferredInstallPrompt = null;
+    let isStandaloneInstalled = false;
+
+    // Toast timeout
+    let toastTimer = null;
+
+    function normaliseStats(s) {
+      const out = JSON.parse(JSON.stringify(DEFAULT_STATS));
+      if (!s || typeof s !== 'object') return out;
+      out.solvedCount = Number(s.solvedCount) || 0;
+      out.totalWordsFound = Number(s.totalWordsFound) || 0;
+      out.cleanSolves = Number(s.cleanSolves) || 0;
+      out.dailyStreak = Number(s.dailyStreak) || 0;
+      out.bestDailyStreak = Number(s.bestDailyStreak) || 0;
+      out.lastDailySolved = s.lastDailySolved || null;
+      out.completedDailyDates = Array.isArray(s.completedDailyDates) ? s.completedDailyDates : [];
+      if (s.bySize && typeof s.bySize === 'object') {
+        for (const k of Object.keys(out.bySize)) {
+          if (s.bySize[k]) {
+            out.bySize[k] = {
+              solved: Number(s.bySize[k].solved) || 0,
+              bestMs: typeof s.bySize[k].bestMs === 'number' ? s.bySize[k].bestMs : null,
+              totalMs: Number(s.bySize[k].totalMs) || 0
+            };
+          }
+        }
+      }
+      return out;
+    }
+
+    /* ================================================================
+       3. DOM References
+       ================================================================ */
+    const $ = (id) => document.getElementById(id);
+    const els = {
+      metaThemeColor: $('metaThemeColor'),
+      menuBtn: $('menuBtn'),
+      switcherBtn: $('switcherBtn'),
+      hudIcon: $('hudIcon'),
+      hudTitle: $('hudTitle'),
+      hudSize: $('hudSize'),
+      foundBadge: $('foundBadge'),
+      timerBadge: $('timerBadge'),
+      hintBtn: $('hintBtn'),
+      soundBtn: $('soundBtn'),
+      hapticsBtn: $('hapticsBtn'),
+      gridStage: $('gridStage'),
+      gridTransform: $('gridTransform'),
+      gridSurface: $('gridSurface'),
+      gridSvg: $('gridSvg'),
+      gridCells: $('gridCells'),
+      livePreview: $('livePreview'),
+      zoomOutBtn: $('zoomOutBtn'),
+      zoomFitBtn: $('zoomFitBtn'),
+      zoomInBtn: $('zoomInBtn'),
+      panToggleBtn: $('panToggleBtn'),
+      wordList: $('wordList'),
+      remainingLabel: $('remainingLabel'),
+      toast: $('toast'),
+      iosHapticSwitch: $('iosHapticSwitch'),
+      // Menu
+      menuNewBtn: $('menuNewBtn'),
+      menuResumeBtn: $('menuResumeBtn'),
+      menuRestartBtn: $('menuRestartBtn'),
+      menuStatsBtn: $('menuStatsBtn'),
+      menuHelpBtn: $('menuHelpBtn'),
+      menuAppearanceBtn: $('menuAppearanceBtn'),
+      menuInstallBtn: $('menuInstallBtn'),
+      onlineStatusLabel: $('onlineStatusLabel'),
+      // New Puzzle
+      sizeDirectionSection: $('sizeDirectionSection'),
+      sizeGrid: $('sizeGrid'),
+      relaxedToggle: $('relaxedToggle'),
+      paneThemed: $('paneThemed'),
+      paneMixed: $('paneMixed'),
+      paneDaily: $('paneDaily'),
+      paneCustom: $('paneCustom'),
+      catSearchInput: $('catSearchInput'),
+      randomThemeBtn: $('randomThemeBtn'),
+      discoverBtn: $('discoverBtn'),
+      categoryGrid: $('categoryGrid'),
+      mixedPoolInfo: $('mixedPoolInfo'),
+      dailyDateLabel: $('dailyDateLabel'),
+      dailyStatusText: $('dailyStatusText'),
+      customTitleInput: $('customTitleInput'),
+      customWordsInput: $('customWordsInput'),
+      startPuzzleBtn: $('startPuzzleBtn'),
+      // Stats
+      statsBody: $('statsBody'),
+      openResetStatsBtn: $('openResetStatsBtn'),
+      confirmResetStatsBtn: $('confirmResetStatsBtn'),
+      // Appearance
+      darkModeToggle: $('darkModeToggle'),
+      paletteGrid: $('paletteGrid'),
+      showTimerToggle: $('showTimerToggle'),
+      resetAppearanceBtn: $('resetAppearanceBtn'),
+      // Install
+      installModalBody: $('installModalBody'),
+      // Win
+      winEmoji: $('winEmoji'),
+      winTitle: $('winTitle'),
+      winSub: $('winSub'),
+      winKpis: $('winKpis'),
+      winNextBtn: $('winNextBtn')
+    };
+
+    /* ================================================================
+       4. Synthesised Web Audio & Tuned Mobile Haptics (WordRack v1.0.3)
+       ================================================================ */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!prefs.sound) return null;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration, type, gainVal, delay) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const Sound = {
+      step(idx) {
+        const pitch = 380 + Math.min(idx, 12) * 28;
+        playTone(pitch, 0.045, 'triangle', 0.045, 0);
+      },
+      found() {
+        playTone(523.25, 0.14, 'sine', 0.09, 0);
+        playTone(659.25, 0.16, 'sine', 0.09, 0.065);
+        playTone(783.99, 0.22, 'triangle', 0.085, 0.13);
+      },
+      invalid() {
+        playTone(175, 0.11, 'sine', 0.06, 0);
+      },
+      hint() {
+        playTone(698.46, 0.12, 'sine', 0.075, 0);
+        playTone(880.0, 0.18, 'sine', 0.07, 0.08);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, 0.28, 'triangle', 0.10, i * 0.095);
+        });
+      }
+    };
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    function triggerHaptic(pattern) {
+      if (!prefs.haptics) return;
+      try {
+        if (typeof navigator.vibrate === 'function') {
+          const ok = navigator.vibrate(pattern);
+          if (ok) return;
+        }
+        // iOS Safari tactile switch fallback
+        if (isIOS && els.iosHapticSwitch) {
+          els.iosHapticSwitch.checked = !els.iosHapticSwitch.checked;
+          const lbl = els.iosHapticSwitch.previousElementSibling;
+          if (lbl) lbl.click();
+        }
+      } catch (_) {}
+    }
+
+    const Haptics = {
+      step()    { triggerHaptic(6); },
+      tap()     { triggerHaptic(10); },
+      found()   { triggerHaptic([14, 24, 22]); },
+      invalid() { triggerHaptic(24); },
+      hint()    { triggerHaptic([12, 20, 12]); },
+      win()     { triggerHaptic([18, 30, 18, 30, 42]); }
+    };
+
+    /* ================================================================
+       5. Deterministic Seeded PRNG & Utility Helpers
+       ================================================================ */
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function previousDayISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      dt.setUTCDate(dt.getUTCDate() - 1);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function formatTime(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg, ms) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove('show'), ms || 2800);
+    }
+
+    function getAllCategories() {
+      // Discovered categories first (most recent on top) followed by 30 built-in categories
+      return [...dynamicCategories, ...LEXICON.categories];
+    }
+
+    function getPillPalette() {
+      return prefs.mode === 'dark' ? PILL_COLOURS_DARK : PILL_COLOURS_LIGHT;
+    }
+
+    /* ================================================================
+       6. Word-Reuse Minimisation & Interlocking 8-Direction Generator
+       ================================================================ */
+    function isBlocklisted(str) {
+      const bl = LEXICON.blocklist || [];
+      for (let i = 0; i < bl.length; i++) {
+        if (str.includes(bl[i])) return true;
+      }
+      return false;
+    }
+
+    function selectFreshWords(pool, count, maxLen, rng, avoidRecentSig) {
+      // Deduplicate and filter length
+      const uniq = [];
+      const seen = new Set();
+      for (const raw of pool) {
+        const w = String(raw).toUpperCase().replace(/[^A-Z]/g, '');
+        if (w.length >= 3 && w.length <= maxLen && !seen.has(w) && !isBlocklisted(w)) {
+          seen.add(w);
+          uniq.push(w);
+        }
+      }
+
+      // Score by (usageCount ASC, lastUsed ASC, random tiebreaker)
+      const scored = uniq.map((w) => {
+        const h = wordHistory[w] || { count: 0, lastUsed: 0 };
+        return { word: w, count: h.count, lastUsed: h.lastUsed, r: rng() };
+      });
+
+      scored.sort((a, b) => {
+        if (avoidRecentSig) {
+          if (a.count !== b.count) return a.count - b.count;
+          if (a.lastUsed !== b.lastUsed) return a.lastUsed - b.lastUsed;
+        }
+        return a.r - b.r;
+      });
+
+      // Pick words avoiding substring collisions (e.g. SAND inside SANDWICH)
+      const chosen = [];
+      const pickPass = (list) => {
+        for (const item of list) {
+          if (chosen.length >= count) break;
+          const w = item.word;
+          let collides = false;
+          for (const existing of chosen) {
+            if (existing.includes(w) || w.includes(existing)) {
+              collides = true;
+              break;
+            }
+          }
+          if (!collides) chosen.push(w);
+        }
+      };
+
+      pickPass(scored);
+
+      // Verify against recent puzzle signatures (if duplicate signature, rotate tail slightly)
+      if (avoidRecentSig && chosen.length >= count && scored.length > count + 2) {
+        const sig = chosen.slice().sort().join('|');
+        if (puzzleSigs.includes(sig)) {
+          const rotated = scored.slice(Math.min(3, scored.length - count)).concat(scored.slice(0, 3));
+          chosen.length = 0;
+          pickPass(rotated);
+        }
+      }
+      return chosen;
+    }
+
+    function generateGridForWords(wordsList, rows, cols, relaxedOnly, rng) {
+      const dirs = relaxedOnly ? RELAXED_DIRS : ALL_DIRS;
+      const sortedWords = wordsList.slice().sort((a, b) => b.length - a.length);
+
+      for (let attempt = 0; attempt < 24; attempt++) {
+        const grid = Array.from({ length: rows }, () => Array(cols).fill(''));
+        const dirUsage = Object.create(null);
+        dirs.forEach((d) => { dirUsage[d.name] = 0; });
+        const placed = [];
+        let ok = true;
+
+        for (let wi = 0; wi < sortedWords.length; wi++) {
+          const word = sortedWords[wi];
+          const len = word.length;
+          let bestScore = -Infinity;
+          let bestCandidates = [];
+
+          for (let di = 0; di < dirs.length; di++) {
+            const d = dirs[di];
+            const minR = d.dr < 0 ? len - 1 : 0;
+            const maxR = d.dr > 0 ? rows - len : rows - 1;
+            const minC = d.dc < 0 ? len - 1 : 0;
+            const maxC = d.dc > 0 ? cols - len : cols - 1;
+            if (minR > maxR || minC > maxC) continue;
+
+            for (let r = minR; r <= maxR; r++) {
+              for (let c = minC; c <= maxC; c++) {
+                let valid = true;
+                let intersections = 0;
+                for (let k = 0; k < len; k++) {
+                  const ch = grid[r + d.dr * k][c + d.dc * k];
+                  if (ch !== '') {
+                    if (ch !== word[k]) { valid = false; break; }
+                    intersections++;
+                  }
+                }
+                if (!valid) continue;
+                // Avoid placing a word completely overlaid on already-filled cells
+                if (intersections === len) continue;
+
+                // Balanced score: reward intersections, encourage directional variety, add jitter
+                const dirPenalty = dirUsage[d.name] * 2.2;
+                const diagBonus = (d.dr !== 0 && d.dc !== 0) ? 0.65 : 0;
+                const revBonus = (!relaxedOnly && (d.dr < 0 || d.dc < 0)) ? 0.45 : 0;
+                const score = intersections * 3.6 - dirPenalty + diagBonus + revBonus + rng() * 2.6;
+
+                if (score > bestScore - 0.8) {
+                  if (score > bestScore) {
+                    bestScore = score;
+                    bestCandidates = [{ r, c, d, score }];
+                  } else {
+                    bestCandidates.push({ r, c, d, score });
+                  }
+                }
+              }
+            }
+          }
+
+          if (bestCandidates.length === 0) {
+            ok = false;
+            break;
+          }
+
+          const pick = bestCandidates[Math.floor(rng() * bestCandidates.length)];
+          for (let k = 0; k < len; k++) {
+            grid[pick.r + pick.d.dr * k][pick.c + pick.d.dc * k] = word[k];
+          }
+          dirUsage[pick.d.name]++;
+          placed.push({
+            text: word,
+            start: { row: pick.r, col: pick.c },
+            end: { row: pick.r + pick.d.dr * (len - 1), col: pick.c + pick.d.dc * (len - 1) },
+            found: false,
+            colourIndex: wi % 10
+          });
+        }
+
+        if (ok) {
+          // Track which cells are locked by target words
+          const locked = Array.from({ length: rows }, () => Array(cols).fill(false));
+          for (const w of placed) {
+            const len = w.text.length;
+            const dr = Math.sign(w.end.row - w.start.row);
+            const dc = Math.sign(w.end.col - w.start.col);
+            for (let k = 0; k < len; k++) {
+              locked[w.start.row + dr * k][w.start.col + dc * k] = true;
+            }
+          }
+
+          // Build letter bag lightly weighted with puzzle letters + natural English frequency
+          const puzzleLetters = placed.map((p) => p.text).join('');
+          const combinedBag = FILLER_BAG + puzzleLetters.slice(0, 60);
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (grid[r][c] === '') {
+                grid[r][c] = combinedBag[Math.floor(rng() * combinedBag.length)];
+              }
+            }
+          }
+
+          // Scrub accidental duplicate target words & offensive blocklist substrings in filler cells
+          scrubFillerCells(grid, locked, placed, rows, cols, rng);
+
+          // Reassign colourIndex cleanly after alphabetical sort
+          placed.sort((a, b) => a.text.localeCompare(b.text));
+          placed.forEach((w, idx) => { w.colourIndex = idx % 10; });
+
+          return { grid, words: placed };
+        }
+      }
+      return null;
+    }
+
+    function scrubFillerCells(grid, locked, placed, rows, cols, rng) {
+      const targetSet = new Set(placed.map((p) => p.text));
+      const bl = LEXICON.blocklist || [];
+
+      // Canonical lines across all 4 axes (checking both forward and reverse)
+      const axes = [
+        { dr: 0, dc: 1 },
+        { dr: 1, dc: 0 },
+        { dr: 1, dc: 1 },
+        { dr: 1, dc: -1 }
+      ];
+
+      function buildStartCells(dr, dc) {
+        const starts = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const pr = r - dr, pc = c - dc;
+            if (pr < 0 || pr >= rows || pc < 0 || pc >= cols) {
+              starts.push([r, c]);
+            }
+          }
+        }
+        return starts;
+      }
+
+      for (let pass = 0; pass < 3; pass++) {
+        let mutated = false;
+        for (const { dr, dc } of axes) {
+          const starts = buildStartCells(dr, dc);
+          for (const [sr, sc] of starts) {
+            const coords = [];
+            let str = '';
+            let r = sr, c = sc;
+            while (r >= 0 && r < rows && c >= 0 && c < cols) {
+              coords.push([r, c]);
+              str += grid[r][c];
+              r += dr;
+              c += dc;
+            }
+            if (coords.length < 3) continue;
+            const revStr = str.split('').reverse().join('');
+
+            // 1. Scrub any blocklist sequence that touches at least one unlocked filler cell
+            for (const bad of bl) {
+              for (const isRev of [false, true]) {
+                const hay = isRev ? revStr : str;
+                let idx = hay.indexOf(bad);
+                while (idx !== -1) {
+                  for (let k = 0; k < bad.length; k++) {
+                    const pos = isRev ? (coords.length - 1 - (idx + k)) : (idx + k);
+                    const [mr, mc] = coords[pos];
+                    if (!locked[mr][mc]) {
+                      grid[mr][mc] = FILLER_BAG[Math.floor(rng() * FILLER_BAG.length)];
+                      mutated = true;
+                      break;
+                    }
+                  }
+                  idx = hay.indexOf(bad, idx + 1);
+                }
+              }
+            }
+
+            // 2. Scrub accidental duplicate target words formed with filler cells
+            for (const target of targetSet) {
+              if (target.length > coords.length) continue;
+              for (const isRev of [false, true]) {
+                const hay = isRev ? revStr : str;
+                let idx = hay.indexOf(target);
+                while (idx !== -1) {
+                  // Check if any cell in this match is unlocked (meaning it's not the genuine placed word)
+                  const unlockedPositions = [];
+                  for (let k = 0; k < target.length; k++) {
+                    const pos = isRev ? (coords.length - 1 - (idx + k)) : (idx + k);
+                    const [mr, mc] = coords[pos];
+                    if (!locked[mr][mc]) unlockedPositions.push([mr, mc]);
+                  }
+                  if (unlockedPositions.length > 0) {
+                    const [mr, mc] = unlockedPositions[Math.floor(rng() * unlockedPositions.length)];
+                    const oldCh = grid[mr][mc];
+                    let nextCh = FILLER_BAG[Math.floor(rng() * FILLER_BAG.length)];
+                    if (nextCh === oldCh) nextCh = String.fromCharCode(65 + ((oldCh.charCodeAt(0) - 65 + 7) % 26));
+                    grid[mr][mc] = nextCh;
+                    mutated = true;
+                  }
+                  idx = hay.indexOf(target, idx + 1);
+                }
+              }
+            }
+          }
+        }
+        if (!mutated) break;
+      }
+    }
+
+    function recordWordsUsed(words, puzzleType) {
+      if (puzzleType === 'custom') return;
+      const now = Date.now();
+      for (const w of words) {
+        const entry = wordHistory[w.text] || { count: 0, lastUsed: 0 };
+        entry.count++;
+        entry.lastUsed = now;
+        wordHistory[w.text] = entry;
+      }
+      saveJSON(KEYS.HISTORY, wordHistory);
+
+      const sig = words.map((w) => w.text).sort().join('|');
+      puzzleSigs.push(sig);
+      if (puzzleSigs.length > 40) puzzleSigs = puzzleSigs.slice(-40);
+      saveJSON(KEYS.SIGS, puzzleSigs);
+    }
+
+    function createPuzzle(opts) {
+      const mode = opts.puzzleType || 'themed';
+      let sizeKey = opts.sizeKey || 'medium';
+      let relaxedOnly = Boolean(opts.relaxedOnly);
+      let dailyDate = null;
+      let categoryId = null;
+      let themeTitle = 'Word Search';
+      let themeIcon = '🔍';
+      let seedStr = `${mode}-${Date.now()}-${Math.floor(Math.random() * 1e9)}`;
+      let rng = mulberry32(hashString(seedStr));
+      let preset = SIZE_PRESETS[sizeKey] || SIZE_PRESETS.medium;
+      let rows = preset.rows;
+      let cols = preset.cols;
+      let targetWords = [];
+
+      if (mode === 'daily') {
+        dailyDate = todayISO();
+        sizeKey = 'medium';
+        preset = SIZE_PRESETS.medium;
+        rows = preset.rows;
+        cols = preset.cols;
+        relaxedOnly = false;
+        themeTitle = `Daily · ${dailyDate}`;
+        themeIcon = '📅';
+        seedStr = `daily-uk-v1-${dailyDate}`;
+        rng = mulberry32(hashString(seedStr));
+        // Build deterministic full offline pool (never depends on dynamic online categories so Daily stays consistent)
+        const dailyPool = [];
+        for (const cat of LEXICON.categories) dailyPool.push(...cat.words);
+        dailyPool.push(...LEXICON.extraMixedWords);
+        targetWords = selectFreshWords(dailyPool, preset.wordCount, preset.maxLen, rng, false);
+      } else if (mode === 'themed') {
+        const allCats = getAllCategories();
+        let cat = allCats.find((c) => c.id === opts.categoryId) || allCats[0];
+        categoryId = cat.id;
+        themeTitle = cat.title;
+        themeIcon = cat.icon || '🔍';
+        targetWords = selectFreshWords(cat.words, preset.wordCount, preset.maxLen, rng, true);
+        // Top up from general pool only if a small discovered category had fewer words than Jumbo 30
+        if (targetWords.length < preset.wordCount) {
+          const fallback = selectFreshWords(LEXICON.extraMixedWords, preset.wordCount - targetWords.length, preset.maxLen, rng, true);
+          for (const fw of fallback) {
+            if (!targetWords.includes(fw) && targetWords.length < preset.wordCount) targetWords.push(fw);
+          }
+        }
+      } else if (mode === 'mixed') {
+        themeTitle = 'Mixed UK English';
+        themeIcon = '🇬🇧';
+        const pool = [];
+        for (const cat of getAllCategories()) pool.push(...cat.words);
+        pool.push(...LEXICON.extraMixedWords);
+        targetWords = selectFreshWords(pool, preset.wordCount, preset.maxLen, rng, true);
+      } else if (mode === 'custom') {
+        themeTitle = (opts.customTitle || '').trim() || 'Custom Puzzle';
+        themeIcon = '✏️';
+        const rawList = Array.isArray(opts.customWords) ? opts.customWords : [];
+        const uniq = [];
+        const seen = new Set();
+        for (const r of rawList) {
+          const w = String(r).toUpperCase().replace(/[^A-Z]/g, '');
+          if (w.length >= 3 && w.length <= 18 && !seen.has(w)) {
+            seen.add(w);
+            uniq.push(w);
+          }
+        }
+        targetWords = uniq.slice(0, 36);
+        const longest = targetWords.reduce((m, w) => Math.max(m, w.length), 0);
+        const minGrid = Math.max(rows, longest + 1, Math.ceil(Math.sqrt(targetWords.reduce((s, w) => s + w.length, 0) * 1.9)));
+        rows = Math.min(24, Math.max(rows, minGrid));
+        cols = rows;
+      }
+
+      let generated = generateGridForWords(targetWords, rows, cols, relaxedOnly, rng);
+      // Graceful fallback if dense custom list needed a slightly roomier grid
+      if (!generated) {
+        rows = Math.min(24, rows + 2);
+        cols = rows;
+        generated = generateGridForWords(targetWords, rows, cols, relaxedOnly, rng);
+      }
+      if (!generated) {
+        generated = generateGridForWords(targetWords.slice(0, Math.max(3, targetWords.length - 4)), rows, cols, relaxedOnly, rng);
+      }
+
+      const newPuzzle = {
+        version: 1,
+        puzzleId: seedStr,
+        puzzleType: mode,
+        dailyDate: dailyDate,
+        categoryId: categoryId,
+        themeTitle: themeTitle,
+        themeIcon: themeIcon,
+        sizeKey: sizeKey,
+        relaxedOnly: relaxedOnly,
+        gridSize: { rows, cols },
+        status: 'active',
+        grid: generated.grid,
+        words: generated.words,
+        hintsUsed: 0,
+        elapsedMs: 0,
+        statsRecorded: false,
+        updatedAt: Date.now()
+      };
+
+      recordWordsUsed(newPuzzle.words, mode);
+      return newPuzzle;
+    }
+
+    /* ================================================================
+       7. Online Fresh-Category Discovery Engine (Zero-Key, 24h Cadence)
+       ================================================================ */
+    const AUTO_FETCH_INTERVAL_MS = 24 * 60 * 60 * 1000;
+    const MANUAL_COOLDOWN_MS = 15 * 1000;
+    const MAX_DYNAMIC_CATEGORIES = 60;
+    let isDiscovering = false;
+
+    function sanitiseOnlineWords(rawTokens) {
+      const stopSet = new Set(LEXICON.stopWords || []);
+      const usToUk = LEXICON.usToUk || {};
+      const out = [];
+      const seen = new Set();
+      for (const tok of rawTokens) {
+        let w = String(tok || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (!w || w.length < 4 || w.length > 12) continue;
+        if (usToUk[w]) w = usToUk[w];
+        if (w.length < 4 || w.length > 12) continue;
+        if (stopSet.has(w) || isBlocklisted(w) || seen.has(w)) continue;
+        seen.add(w);
+        out.push(w);
+      }
+      return out;
+    }
+
+    async function fetchWithTimeout(url, ms) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms || 7500);
+      try {
+        const resp = await fetch(url, { signal: ctrl.signal });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return await resp.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function discoverFreshCategory(isManual) {
+      if (isDiscovering) return { ok: false, reason: 'busy' };
+      if (!navigator.onLine) {
+        if (isManual) showToast('You are offline — all saved categories remain playable.');
+        return { ok: false, reason: 'offline' };
+      }
+
+      const now = Date.now();
+      if (isManual && now - (onlineMeta.lastManualFetchAt || 0) < MANUAL_COOLDOWN_MS) {
+        const waitSec = Math.ceil((MANUAL_COOLDOWN_MS - (now - onlineMeta.lastManualFetchAt)) / 1000);
+        showToast(`Please wait ${waitSec}s before discovering another category.`);
+        return { ok: false, reason: 'cooldown' };
+      }
+      if (!isManual && now - (onlineMeta.lastAutoFetchAt || 0) < AUTO_FETCH_INTERVAL_MS) {
+        return { ok: false, reason: 'fresh' };
+      }
+
+      isDiscovering = true;
+      if (isManual) {
+        els.discoverBtn.disabled = true;
+        els.discoverBtn.textContent = '🌐 Searching...';
+        onlineMeta.lastManualFetchAt = now;
+        saveJSON(KEYS.ONLINE_META, onlineMeta);
+      }
+
+      try {
+        const seeds = LEXICON.onlineSeeds || [];
+        const existingIds = new Set(dynamicCategories.map((c) => c.id));
+        const usedSet = new Set(onlineMeta.usedSeedIds || []);
+        let candidates = seeds.filter((s) => !usedSet.has(s.id) && !existingIds.has(s.id));
+        if (candidates.length === 0) {
+          onlineMeta.usedSeedIds = [];
+          candidates = seeds.filter((s) => !existingIds.has(s.id));
+        }
+        if (candidates.length === 0) {
+          if (isManual) showToast('All discovery topics have already been collected!');
+          return { ok: false, reason: 'exhausted' };
+        }
+
+        const seed = candidates[Math.floor(Math.random() * candidates.length)];
+        let collected = [];
+
+        // Source 1: CORS-enabled Datamuse API
+        try {
+          const dmUrl = `https://api.datamuse.com/words?ml=${encodeURIComponent(seed.query)}&md=f&max=160`;
+          const dmData = await fetchWithTimeout(dmUrl, 7000);
+          if (Array.isArray(dmData)) {
+            const raw = dmData
+              .filter((item) => item && typeof item.word === 'string' && !item.word.includes(' '))
+              .filter((item) => {
+                // Mild frequency gate so obscure gibberish is filtered out
+                const fTag = Array.isArray(item.tags) ? item.tags.find((t) => t.startsWith('f:')) : null;
+                if (!fTag) return true;
+                return parseFloat(fTag.slice(2)) >= 0.35;
+              })
+              .map((item) => item.word);
+            collected = sanitiseOnlineWords(raw);
+          }
+        } catch (_) {}
+
+        // Source 2: Wikipedia Action API fallback if Datamuse returned < 28 words
+        if (collected.length < 28 && seed.wikiTopic) {
+          try {
+            const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&origin=*&format=json&titles=${encodeURIComponent(seed.wikiTopic)}`;
+            const wikiData = await fetchWithTimeout(wikiUrl, 7500);
+            const pages = wikiData && wikiData.query && wikiData.query.pages;
+            if (pages) {
+              const firstPage = Object.values(pages)[0];
+              const text = (firstPage && firstPage.extract) || '';
+              const tokens = text.match(/[A-Za-z]{4,12}/g) || [];
+              // Frequency-rank wiki words so topic-relevant words surface first
+              const freq = Object.create(null);
+              for (const t of tokens) {
+                const u = t.toUpperCase();
+                freq[u] = (freq[u] || 0) + 1;
+              }
+              const ranked = Object.keys(freq).sort((a, b) => freq[b] - freq[a]);
+              collected = sanitiseOnlineWords([...collected, ...ranked]);
+            }
+          } catch (_) {}
+        }
+
+        if (collected.length < 24) {
+          if (isManual) showToast('Could not fetch enough words right now — try again in a moment.');
+          return { ok: false, reason: 'insufficient' };
+        }
+
+        const newCat = {
+          id: seed.id,
+          title: seed.title,
+          icon: seed.icon || '🌐',
+          words: collected.slice(0, 54),
+          isDynamic: true,
+          discoveredAt: now
+        };
+
+        dynamicCategories.unshift(newCat);
+        if (dynamicCategories.length > MAX_DYNAMIC_CATEGORIES) {
+          dynamicCategories = dynamicCategories.slice(0, MAX_DYNAMIC_CATEGORIES);
+        }
+        saveJSON(KEYS.DYNAMIC_CATS, dynamicCategories);
+
+        onlineMeta.usedSeedIds = Array.from(new Set([...(onlineMeta.usedSeedIds || []), seed.id]));
+        if (!isManual) onlineMeta.lastAutoFetchAt = now;
+        saveJSON(KEYS.ONLINE_META, onlineMeta);
+
+        renderCategoryGrid();
+        showToast(`🌐 New offline category added: ${newCat.title}`, 3600);
+        return { ok: true, category: newCat };
+      } catch (_) {
+        if (isManual) showToast('Online discovery unavailable right now — offline packs ready.');
+        return { ok: false, reason: 'error' };
+      } finally {
+        isDiscovering = false;
+        if (isManual) {
+          els.discoverBtn.disabled = false;
+          els.discoverBtn.textContent = '🌐 Discover';
+        }
+      }
+    }
+
+    /* ================================================================
+       8. Grid Layout, Viewport Containment, Zoom & Pan
+       ================================================================ */
+    function updateVisualViewportVars() {
+      const vv = window.visualViewport;
+      const h = vv ? vv.height : window.innerHeight;
+      const w = vv ? vv.width : window.innerWidth;
+      document.documentElement.style.setProperty('--vvh', `${Math.round(h)}px`);
+      document.documentElement.style.setProperty('--vvw', `${Math.round(w)}px`);
+      fitGridToStage(false);
+    }
+
+    function fitGridToStage(resetZoom) {
+      if (!puzzle) return;
+      const stageRect = els.gridStage.getBoundingClientRect();
+      const pad = window.innerWidth <= 820 ? 14 : 24;
+      const availW = Math.max(120, stageRect.width - pad * 2);
+      const availH = Math.max(120, stageRect.height - pad * 2);
+      baseGridPx = Math.floor(Math.min(availW, availH));
+
+      els.gridSurface.style.width = `${baseGridPx}px`;
+      els.gridSurface.style.height = `${baseGridPx}px`;
+
+      const cellsPerSide = Math.max(puzzle.gridSize.rows, puzzle.gridSize.cols);
+      const cellPx = baseGridPx / cellsPerSide;
+      const fontPx = Math.max(9.5, Math.min(28, cellPx * 0.58));
+      els.gridCells.style.fontSize = `${fontPx.toFixed(2)}px`;
+
+      if (resetZoom) {
+        zoom = 1.0;
+        panX = 0;
+        panY = 0;
+        panMode = false;
+        updatePanToggleUI();
+      }
+      clampPan();
+      applyGridTransform(false);
+    }
+
+    function clampPan() {
+      if (zoom <= 1.001) {
+        panX = 0;
+        panY = 0;
+        return;
+      }
+      const stageRect = els.gridStage.getBoundingClientRect();
+      const scaled = baseGridPx * zoom;
+      const maxX = Math.max(0, (scaled - stageRect.width) / 2 + 26);
+      const maxY = Math.max(0, (scaled - stageRect.height) / 2 + 26);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+    }
+
+    function applyGridTransform(smooth) {
+      els.gridTransform.classList.toggle('smooth-pan', Boolean(smooth));
+      els.gridTransform.style.transform = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${zoom.toFixed(4)})`;
+      els.zoomFitBtn.textContent = zoom <= 1.02 ? 'Fit' : `${Math.round(zoom * 100)}%`;
+      els.zoomOutBtn.disabled = zoom <= 1.01;
+      els.zoomInBtn.disabled = zoom >= 3.19;
+    }
+
+    function setZoomAtPoint(newZoom, anchorX, anchorY, smooth) {
+      const clamped = Math.max(1.0, Math.min(3.2, newZoom));
+      if (clamped <= 1.01) {
+        zoom = 1.0;
+        panX = 0;
+        panY = 0;
+        if (panMode) { panMode = false; updatePanToggleUI(); }
+        applyGridTransform(smooth);
+        return;
+      }
+      const stageRect = els.gridStage.getBoundingClientRect();
+      const cx = stageRect.left + stageRect.width / 2;
+      const cy = stageRect.top + stageRect.height / 2;
+      const vx = (anchorX != null ? anchorX : cx) - cx;
+      const vy = (anchorY != null ? anchorY : cy) - cy;
+      const gx = (vx - panX) / zoom;
+      const gy = (vy - panY) / zoom;
+      zoom = clamped;
+      panX = vx - gx * zoom;
+      panY = vy - gy * zoom;
+      clampPan();
+      applyGridTransform(smooth);
+    }
+
+    function panCellIntoView(row, col) {
+      if (!puzzle || zoom <= 1.02) return;
+      const { rows, cols } = puzzle.gridSize;
+      const relX = ((col + 0.5) / cols - 0.5) * baseGridPx * zoom;
+      const relY = ((row + 0.5) / rows - 0.5) * baseGridPx * zoom;
+      panX = -relX;
+      panY = -relY;
+      clampPan();
+      applyGridTransform(true);
+    }
+
+    function updatePanToggleUI() {
+      els.panToggleBtn.classList.toggle('active', panMode);
+      els.gridStage.classList.toggle('pan-mode', panMode);
+    }
+
+    /* ================================================================
+       9. Rendering Grid, SVG Highlighter Pills & Cross-Off Word List
+       ================================================================ */
+    function renderPuzzle() {
+      if (!puzzle) return;
+      const { rows, cols } = puzzle.gridSize;
+
+      // HUD
+      els.hudIcon.textContent = puzzle.themeIcon || '🔍';
+      els.hudTitle.textContent = puzzle.themeTitle;
+      els.hudSize.textContent = `${rows}×${cols}`;
+      updateFoundAndTimerHUD();
+
+      // Grid cells DOM
+      els.gridCells.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      els.gridCells.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const div = document.createElement('div');
+          div.className = 'cell';
+          div.dataset.r = r;
+          div.dataset.c = c;
+          div.textContent = puzzle.grid[r][c];
+          if (c === cols - 1) div.style.borderRight = 'none';
+          if (r === rows - 1) div.style.borderBottom = 'none';
+          frag.appendChild(div);
+        }
+      }
+      els.gridCells.innerHTML = '';
+      els.gridCells.appendChild(frag);
+
+      // SVG viewBox
+      els.gridSvg.setAttribute('viewBox', `0 0 ${cols * 100} ${rows * 100}`);
+
+      fitGridToStage(true);
+      renderSvgHighlights();
+      renderWordList();
+      updateCellMarkers();
+    }
+
+    function renderSvgHighlights() {
+      if (!puzzle) return;
+      const colours = getPillPalette();
+      const parts = [];
+
+      // Found word pills (drawn strictly beneath crisp letter glyphs)
+      for (const w of puzzle.words) {
+        if (!w.found) continue;
+        const x1 = w.start.col * 100 + 50;
+        const y1 = w.start.row * 100 + 50;
+        const x2 = w.end.col * 100 + 50;
+        const y2 = w.end.row * 100 + 50;
+        const col = colours[w.colourIndex % colours.length];
+        parts.push(
+          `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="68" stroke-linecap="round" stroke-opacity="var(--pill-opacity)" />`
+        );
+      }
+
+      // Live active selection pill
+      if (dragStartCell && dragEndCell) {
+        const x1 = dragStartCell.col * 100 + 50;
+        const y1 = dragStartCell.row * 100 + 50;
+        const x2 = dragEndCell.col * 100 + 50;
+        const y2 = dragEndCell.row * 100 + 50;
+        if (x1 === x2 && y1 === y2) {
+          parts.push(
+            `<circle cx="${x1}" cy="${y1}" r="35" fill="var(--pill-live)" fill-opacity="var(--live-pill-opacity)" />`
+          );
+        } else {
+          parts.push(
+            `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--pill-live)" stroke-width="70" stroke-linecap="round" stroke-opacity="var(--live-pill-opacity)" />`
+          );
+        }
+      }
+
+      els.gridSvg.innerHTML = parts.join('');
+    }
+
+    function updateCellMarkers() {
+      if (!puzzle) return;
+      const cells = els.gridCells.children;
+      const cols = puzzle.gridSize.cols;
+      for (let i = 0; i < cells.length; i++) {
+        cells[i].classList.remove('anchor-cell', 'hint-beacon');
+      }
+      if (tapAnchor) {
+        const idx = tapAnchor.row * cols + tapAnchor.col;
+        if (cells[idx]) cells[idx].classList.add('anchor-cell');
+      }
+      if (activeHint && puzzle.words[activeHint.wordIndex] && !puzzle.words[activeHint.wordIndex].found) {
+        const st = puzzle.words[activeHint.wordIndex].start;
+        const idx = st.row * cols + st.col;
+        if (cells[idx]) cells[idx].classList.add('hint-beacon');
+      }
+    }
+
+    function renderWordList() {
+      if (!puzzle) return;
+      const colours = getPillPalette();
+      // Unfound words first (alphabetical), found words sink to the bottom automatically
+      const indexed = puzzle.words.map((w, idx) => ({ w, idx }));
+      indexed.sort((a, b) => {
+        if (a.w.found !== b.w.found) return a.w.found ? 1 : -1;
+        return a.w.text.localeCompare(b.w.text);
+      });
+
+      const frag = document.createDocumentFragment();
+      for (const { w, idx } of indexed) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'word-chip' + (w.found ? ' found' : '') + (activeHint && activeHint.wordIndex === idx && !w.found ? ' hinted' : '');
+        if (w.found) {
+          const dot = document.createElement('span');
+          dot.className = 'word-dot';
+          dot.style.background = colours[w.colourIndex % colours.length];
+          chip.appendChild(dot);
+          chip.title = 'Tap to focus this word on the grid';
+          chip.addEventListener('click', () => {
+            const midR = Math.round((w.start.row + w.end.row) / 2);
+            const midC = Math.round((w.start.col + w.end.col) / 2);
+            panCellIntoView(midR, midC);
+            Haptics.tap();
+            showToast(`✓ ${w.text}`, 1200);
+          });
+        }
+        chip.appendChild(document.createTextNode(w.text));
+        frag.appendChild(chip);
+      }
+      els.wordList.innerHTML = '';
+      els.wordList.appendChild(frag);
+      updateFoundAndTimerHUD();
+    }
+
+    function updateFoundAndTimerHUD() {
+      if (!puzzle) return;
+      const total = puzzle.words.length;
+      const found = puzzle.words.filter((w) => w.found).length;
+      const left = total - found;
+      els.foundBadge.textContent = `${found}/${total}`;
+      els.remainingLabel.textContent = left === 0 ? 'All found!' : `${left} left`;
+      els.timerBadge.textContent = formatTime(puzzle.elapsedMs);
+      els.timerBadge.classList.toggle('hidden', !prefs.showTimer);
+    }
+
+    /* ================================================================
+       10. Selection Geometry, Swipe & Tap-Start -> Tap-End Validation
+       ================================================================ */
+    function clientToCell(clientX, clientY, clampToBounds) {
+      if (!puzzle) return null;
+      const rect = els.gridSurface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const { rows, cols } = puzzle.gridSize;
+      const fx = ((clientX - rect.left) / rect.width) * cols;
+      const fy = ((clientY - rect.top) / rect.height) * rows;
+      if (!clampToBounds && (fx < 0 || fx >= cols || fy < 0 || fy >= rows)) return null;
+      const col = Math.max(0, Math.min(cols - 1, Math.floor(fx)));
+      const row = Math.max(0, Math.min(rows - 1, Math.floor(fy)));
+      return { row, col, fx, fy };
+    }
+
+    function snapToAxis(startCell, floatRow, floatCol) {
+      const { rows, cols } = puzzle.gridSize;
+      const dr = floatRow - (startCell.row + 0.5);
+      const dc = floatCol - (startCell.col + 0.5);
+      const dist = Math.hypot(dr, dc);
+      if (dist < 0.35) return { row: startCell.row, col: startCell.col };
+
+      // Snap to nearest 45-degree straight axis (8-way)
+      const angle = Math.atan2(dr, dc);
+      const sector = Math.round(angle / (Math.PI / 4));
+      const snapAngle = sector * (Math.PI / 4);
+      const dirR = Math.round(Math.sin(snapAngle));
+      const dirC = Math.round(Math.cos(snapAngle));
+
+      let steps;
+      if (dirR === 0 || dirC === 0) {
+        steps = Math.round(Math.abs(dirR ? dr : dc));
+      } else {
+        steps = Math.round((dr * dirR + dc * dirC) / 2);
+      }
+      steps = Math.max(0, steps);
+
+      // Clamp steps within grid bounds
+      if (dirR > 0) steps = Math.min(steps, rows - 1 - startCell.row);
+      if (dirR < 0) steps = Math.min(steps, startCell.row);
+      if (dirC > 0) steps = Math.min(steps, cols - 1 - startCell.col);
+      if (dirC < 0) steps = Math.min(steps, startCell.col);
+
+      return {
+        row: startCell.row + dirR * steps,
+        col: startCell.col + dirC * steps
+      };
+    }
+
+    function getSpanLetters(start, end) {
+      const dr = end.row - start.row;
+      const dc = end.col - start.col;
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return null;
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      const stepR = Math.sign(dr);
+      const stepC = Math.sign(dc);
+      let out = '';
+      for (let k = 0; k <= steps; k++) {
+        out += puzzle.grid[start.row + stepR * k][start.col + stepC * k];
+      }
+      return out;
+    }
+
+    function updateLivePreview() {
+      if (!dragStartCell || !dragEndCell) {
+        els.livePreview.classList.remove('visible');
+        return;
+      }
+      const str = getSpanLetters(dragStartCell, dragEndCell);
+      if (str && str.length >= 1) {
+        els.livePreview.textContent = str;
+        els.livePreview.classList.add('visible');
+      } else {
+        els.livePreview.classList.remove('visible');
+      }
+    }
+
+    function validateSelectionSpan(start, end) {
+      if (!puzzle || puzzle.status !== 'active') return false;
+      const forward = getSpanLetters(start, end);
+      if (!forward || forward.length < 2) return false;
+      const reverse = forward.split('').reverse().join('');
+
+      let matchedIndex = -1;
+      for (let i = 0; i < puzzle.words.length; i++) {
+        const w = puzzle.words[i];
+        if (w.found) continue;
+        // Exact coordinate match (either sweep direction) OR identical word text along exact straight span
+        const exactCoords =
+          (w.start.row === start.row && w.start.col === start.col && w.end.row === end.row && w.end.col === end.col) ||
+          (w.start.row === end.row && w.start.col === end.col && w.end.row === start.row && w.end.col === start.col);
+        if (exactCoords) {
+          matchedIndex = i;
+          break;
+        }
+        if (w.text === forward || w.text === reverse) {
+          // Accept genuine accidental duplicate if one ever existed, updating coordinates so pill highlights what user traced
+          w.start = { row: start.row, col: start.col };
+          w.end = { row: end.row, col: end.col };
+          matchedIndex = i;
+          break;
+        }
+      }
+
+      if (matchedIndex !== -1) {
+        markWordFound(matchedIndex, false);
+        return true;
+      }
+
+      Sound.invalid();
+      Haptics.invalid();
+      return false;
+    }
+
+    function markWordFound(wordIndex, fromHint) {
+      const w = puzzle.words[wordIndex];
+      if (!w || w.found) return;
+      w.found = true;
+      if (activeHint && activeHint.wordIndex === wordIndex) {
+        activeHint = null;
+      }
+
+      // Increment running word count in stats immediately
+      stats.totalWordsFound++;
+      saveJSON(KEYS.STATS, stats);
+
+      const allFound = puzzle.words.every((item) => item.found);
+      if (allFound) {
+        puzzle.status = 'completed';
+        recordPuzzleCompletion();
+        Sound.win();
+        Haptics.win();
+      } else {
+        Sound.found();
+        Haptics.found();
+      }
+
+      puzzle.updatedAt = Date.now();
+      saveJSON(KEYS.ACTIVE, puzzle);
+      renderSvgHighlights();
+      renderWordList();
+      updateCellMarkers();
+
+      if (allFound) {
+        setTimeout(openWinModal, 420);
+      } else if (fromHint) {
+        showToast(`💡 Revealed: ${w.text}`, 1800);
+      }
+    }
+
+    function recordPuzzleCompletion() {
+      if (!puzzle || puzzle.statsRecorded) return;
+      puzzle.statsRecorded = true;
+      stats.solvedCount++;
+      if (puzzle.hintsUsed === 0) stats.cleanSolves++;
+
+      const sk = puzzle.sizeKey;
+      if (stats.bySize[sk]) {
+        const bucket = stats.bySize[sk];
+        bucket.solved++;
+        bucket.totalMs += puzzle.elapsedMs;
+        if (bucket.bestMs === null || puzzle.elapsedMs < bucket.bestMs) {
+          bucket.bestMs = puzzle.elapsedMs;
+        }
+      }
+
+      if (puzzle.puzzleType === 'daily' && puzzle.dailyDate) {
+        const d = puzzle.dailyDate;
+        if (!stats.completedDailyDates.includes(d)) {
+          stats.completedDailyDates.push(d);
+          if (stats.lastDailySolved === previousDayISO(d)) {
+            stats.dailyStreak++;
+          } else if (stats.lastDailySolved !== d) {
+            stats.dailyStreak = 1;
+          }
+          stats.lastDailySolved = d;
+          if (stats.dailyStreak > stats.bestDailyStreak) {
+            stats.bestDailyStreak = stats.dailyStreak;
+          }
+        }
+      }
+
+      saveJSON(KEYS.STATS, stats);
+    }
+
+    /* ================================================================
+       11. Pointer / Touch / Wheel Event Handling on Grid Stage
+       ================================================================ */
+    els.gridStage.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    els.gridStage.addEventListener('pointerdown', (e) => {
+      if (!puzzle) return;
+      // Ignore clicks on floating zoom bar
+      if (e.target.closest('#zoomBar')) return;
+
+      els.gridStage.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      // Two-finger pinch & pan takes immediate priority
+      if (activePointers.size === 2) {
+        dragStartCell = null;
+        dragEndCell = null;
+        updateLivePreview();
+        renderSvgHighlights();
+        gestureMode = 'pinch';
+        const pts = Array.from(activePointers.values());
+        pinchPrevDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        pinchPrevMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        return;
+      }
+
+      if (activePointers.size > 2) return;
+
+      // Single pointer: Pan Mode or desktop right/middle button
+      const isSecondaryMouse = e.pointerType === 'mouse' && (e.button === 1 || e.button === 2);
+      if (panMode || isSecondaryMouse) {
+        gestureMode = 'pan';
+        panLastClient = { x: e.clientX, y: e.clientY };
+        els.gridStage.classList.add('panning');
+        return;
+      }
+
+      // Single pointer word selection
+      const hit = clientToCell(e.clientX, e.clientY, false);
+      if (!hit) {
+        // Dragging outside the grid surface on a zoomed stage pans gracefully
+        if (zoom > 1.02) {
+          gestureMode = 'pan';
+          panLastClient = { x: e.clientX, y: e.clientY };
+        }
+        return;
+      }
+
+      gestureMode = 'select';
+      dragStartCell = { row: hit.row, col: hit.col };
+      dragEndCell = { row: hit.row, col: hit.col };
+      dragStartClient = { x: e.clientX, y: e.clientY };
+      dragMoved = false;
+      renderSvgHighlights();
+      updateLivePreview();
+    });
+
+    els.gridStage.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (gestureMode === 'pinch' && activePointers.size >= 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+
+        const scaleFactor = dist / (pinchPrevDist || dist);
+        const targetZoom = Math.max(1.0, Math.min(3.2, zoom * scaleFactor));
+
+        // Apply pan delta + midpoint-anchored zoom
+        panX += (mid.x - pinchPrevMid.x);
+        panY += (mid.y - pinchPrevMid.y);
+        setZoomAtPoint(targetZoom, mid.x, mid.y, false);
+
+        pinchPrevDist = dist;
+        pinchPrevMid = mid;
+        return;
+      }
+
+      if (gestureMode === 'pan' && panLastClient) {
+        panX += (e.clientX - panLastClient.x);
+        panY += (e.clientY - panLastClient.y);
+        panLastClient = { x: e.clientX, y: e.clientY };
+        clampPan();
+        applyGridTransform(false);
+        return;
+      }
+
+      if (gestureMode === 'select' && dragStartCell) {
+        const hit = clientToCell(e.clientX, e.clientY, true);
+        if (!hit) return;
+        const movePx = Math.hypot(e.clientX - dragStartClient.x, e.clientY - dragStartClient.y);
+        const snapped = snapToAxis(dragStartCell, hit.fy, hit.fx);
+        if (movePx >= 10 || snapped.row !== dragStartCell.row || snapped.col !== dragStartCell.col) {
+          dragMoved = true;
+        }
+        if (!dragEndCell || snapped.row !== dragEndCell.row || snapped.col !== dragEndCell.col) {
+          dragEndCell = snapped;
+          const steps = Math.max(Math.abs(snapped.row - dragStartCell.row), Math.abs(snapped.col - dragStartCell.col));
+          Sound.step(steps);
+          Haptics.step();
+          renderSvgHighlights();
+          updateLivePreview();
+        }
+      }
+    });
+
+    function finishPointer(e) {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+
+      if (gestureMode === 'pinch') {
+        if (activePointers.size === 0) gestureMode = 'idle';
+        return;
+      }
+
+      if (gestureMode === 'pan') {
+        els.gridStage.classList.remove('panning');
+        panLastClient = null;
+        if (activePointers.size === 0) gestureMode = 'idle';
+        return;
+      }
+
+      if (gestureMode === 'select' && dragStartCell && dragEndCell) {
+        const s = dragStartCell;
+        const en = dragEndCell;
+        const wasDrag = dragMoved && (s.row !== en.row || s.col !== en.col);
+
+        dragStartCell = null;
+        dragEndCell = null;
+        dragStartClient = null;
+        gestureMode = 'idle';
+        updateLivePreview();
+
+        if (wasDrag) {
+          // Swipe selection completed
+          tapAnchor = null;
+          validateSelectionSpan(s, en);
+        } else {
+          // Tap-Start -> Tap-End selection
+          handleCellTap(s);
+        }
+
+        renderSvgHighlights();
+        updateCellMarkers();
+      }
+    }
+
+    els.gridStage.addEventListener('pointerup', finishPointer);
+    els.gridStage.addEventListener('pointercancel', finishPointer);
+
+    function handleCellTap(cell) {
+      if (!puzzle || puzzle.status !== 'active') return;
+      if (!tapAnchor) {
+        tapAnchor = { row: cell.row, col: cell.col };
+        Sound.step(0);
+        Haptics.tap();
+        return;
+      }
+      if (tapAnchor.row === cell.row && tapAnchor.col === cell.col) {
+        tapAnchor = null;
+        return;
+      }
+      const span = getSpanLetters(tapAnchor, cell);
+      if (span && span.length >= 2) {
+        const ok = validateSelectionSpan(tapAnchor, cell);
+        tapAnchor = null;
+        if (!ok) {
+          // Brief toast cue only if user tapped a non-word line
+        }
+      } else {
+        // Not a straight axis — cleanly move anchor to newly tapped letter
+        tapAnchor = { row: cell.row, col: cell.col };
+        Sound.step(0);
+        Haptics.tap();
+      }
+    }
+
+    // Mouse wheel cursor-anchored zoom
+    els.gridStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.22 : -0.22;
+      setZoomAtPoint(zoom + delta, e.clientX, e.clientY, false);
+    }, { passive: false });
+
+    /* ================================================================
+       12. Two-Stage Hint Engine
+       ================================================================ */
+    function handleHint() {
+      if (!puzzle || puzzle.status !== 'active') return;
+      const unfoundIndices = [];
+      puzzle.words.forEach((w, i) => { if (!w.found) unfoundIndices.push(i); });
+      if (unfoundIndices.length === 0) return;
+
+      // Stage 2: If a word is already beacon-hinted and still unfound, reveal it!
+      if (activeHint && puzzle.words[activeHint.wordIndex] && !puzzle.words[activeHint.wordIndex].found) {
+        const idx = activeHint.wordIndex;
+        const w = puzzle.words[idx];
+        puzzle.hintsUsed++;
+        panCellIntoView(Math.round((w.start.row + w.end.row) / 2), Math.round((w.start.col + w.end.col) / 2));
+        markWordFound(idx, true);
+        return;
+      }
+
+      // Stage 1: Pick an unfound word, pulse its starting cell, pan it into view, highlight in list
+      const pickIdx = unfoundIndices[0];
+      const w = puzzle.words[pickIdx];
+      activeHint = { wordIndex: pickIdx };
+      puzzle.hintsUsed++;
+      puzzle.updatedAt = Date.now();
+      saveJSON(KEYS.ACTIVE, puzzle);
+
+      panCellIntoView(w.start.row, w.start.col);
+      updateCellMarkers();
+      renderWordList();
+      Sound.hint();
+      Haptics.hint();
+      showToast(`💡 Look for ${w.text} — tap Hint again to reveal`, 2800);
+    }
+
+    /* ================================================================
+       13. Auto-Pausing Solve Timer
+       ================================================================ */
+    function shouldTimerRun() {
+      return Boolean(
+        puzzle &&
+        puzzle.status === 'active' &&
+        !document.hidden &&
+        document.hasFocus() &&
+        openModalStack.length === 0
+      );
+    }
+
+    function startTimerLoop() {
+      lastTickMs = Date.now();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const now = Date.now();
+        if (shouldTimerRun()) {
+          const dt = Math.min(2000, Math.max(0, now - lastTickMs));
+          puzzle.elapsedMs += dt;
+          updateFoundAndTimerHUD();
+          // Periodic lightweight save every ~5 seconds
+          if (Math.floor(puzzle.elapsedMs / 5000) !== Math.floor((puzzle.elapsedMs - dt) / 5000)) {
+            saveJSON(KEYS.ACTIVE, puzzle);
+          }
+        }
+        lastTickMs = now;
+      }, 500);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      lastTickMs = Date.now();
+      if (document.hidden && puzzle) saveJSON(KEYS.ACTIVE, puzzle);
+    });
+    window.addEventListener('blur', () => {
+      if (puzzle) saveJSON(KEYS.ACTIVE, puzzle);
+    });
+    window.addEventListener('focus', () => { lastTickMs = Date.now(); });
+
+    /* ================================================================
+       14. Modal Management, Appearance, New Puzzle UI & Stats UI
+       ================================================================ */
+    function openModal(id) {
+      const el = $(id);
+      if (!el) return;
+      if (!openModalStack.includes(id)) openModalStack.push(id);
+      el.classList.add('open');
+      if (id === 'menuModal') {
+        refreshInstallVisibility();
+        els.menuResumeBtn.classList.toggle('hidden', !puzzle || puzzle.status !== 'active');
+        els.onlineStatusLabel.textContent = navigator.onLine ? 'Online · Fresh Sync' : 'Offline Ready';
+      }
+    }
+
+    function closeModal(id) {
+      const el = $(id);
+      if (el) el.classList.remove('open');
+      openModalStack = openModalStack.filter((x) => x !== id);
+      lastTickMs = Date.now();
+    }
+
+    function closeTopModal() {
+      if (openModalStack.length > 0) {
+        closeModal(openModalStack[openModalStack.length - 1]);
+      }
+    }
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) closeModal(bd.id);
+      });
+    });
+
+    // Appearance Application
+    function applyPreferences() {
+      document.documentElement.setAttribute('data-theme', prefs.theme);
+      document.documentElement.setAttribute('data-mode', prefs.mode);
+      const hudBg = getComputedStyle(document.documentElement).getPropertyValue('--bg-hud').trim();
+      if (hudBg) els.metaThemeColor.setAttribute('content', hudBg);
+
+      els.soundBtn.textContent = prefs.sound ? '🔊' : '🔇';
+      els.soundBtn.classList.toggle('muted', !prefs.sound);
+      els.hapticsBtn.textContent = prefs.haptics ? '📳' : '📴';
+      els.hapticsBtn.classList.toggle('muted', !prefs.haptics);
+
+      els.darkModeToggle.checked = prefs.mode === 'dark';
+      els.showTimerToggle.checked = prefs.showTimer;
+      els.paletteGrid.querySelectorAll('.palette-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.palette === prefs.theme);
+      });
+
+      updateFoundAndTimerHUD();
+      if (puzzle) {
+        renderSvgHighlights();
+        renderWordList();
+      }
+      saveJSON(KEYS.PREFS, prefs);
+    }
+
+    // New Puzzle Modal State
+    let npModeTab = prefs.lastModeTab || 'themed';
+    let npSize = prefs.lastSize || 'medium';
+    let npCategoryId = prefs.lastCategoryId || 'british-wildlife';
+
+    function openNewPuzzleModal() {
+      closeModal('menuModal');
+      npModeTab = prefs.lastModeTab || 'themed';
+      npSize = prefs.lastSize || 'medium';
+      npCategoryId = prefs.lastCategoryId || (getAllCategories()[0] && getAllCategories()[0].id) || 'british-wildlife';
+      els.relaxedToggle.checked = Boolean(prefs.relaxedOnly);
+      els.catSearchInput.value = '';
+      syncNewPuzzleTabs();
+      renderCategoryGrid();
+      openModal('newPuzzleModal');
+    }
+
+    function syncNewPuzzleTabs() {
+      document.querySelectorAll('[data-mode-tab]').forEach((t) => {
+        t.classList.toggle('active', t.dataset.modeTab === npModeTab);
+      });
+      els.sizeDirectionSection.style.display = npModeTab === 'daily' ? 'none' : 'block';
+      els.paneThemed.style.display = npModeTab === 'themed' ? 'block' : 'none';
+      els.paneMixed.style.display = npModeTab === 'mixed' ? 'block' : 'none';
+      els.paneDaily.style.display = npModeTab === 'daily' ? 'block' : 'none';
+      els.paneCustom.style.display = npModeTab === 'custom' ? 'block' : 'none';
+
+      els.sizeGrid.querySelectorAll('.size-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.size === npSize);
+      });
+
+      if (npModeTab === 'mixed') {
+        const totalCats = getAllCategories().length;
+        const poolSet = new Set(LEXICON.extraMixedWords || []);
+        for (const c of getAllCategories()) c.words.forEach((w) => poolSet.add(w));
+        els.mixedPoolInfo.textContent = `Currently drawing from ${poolSet.size.toLocaleString()} UK English words across ${totalCats} offline & discovered categories. Untouched words are prioritised first.`;
+      }
+
+      if (npModeTab === 'daily') {
+        const today = todayISO();
+        els.dailyDateLabel.textContent = today;
+        const solvedToday = stats.completedDailyDates.includes(today);
+        els.dailyStatusText.textContent = solvedToday
+          ? `✅ Today's Daily Puzzle is solved! (Current streak: ${stats.dailyStreak})`
+          : `🔥 Current Daily Streak: ${stats.dailyStreak} · Best: ${stats.bestDailyStreak}`;
+      }
+
+      els.startPuzzleBtn.textContent = npModeTab === 'daily' ? "Play Today's Daily" : 'Generate Puzzle';
+    }
+
+    function renderCategoryGrid() {
+      const q = (els.catSearchInput.value || '').trim().toLowerCase();
+      const cats = getAllCategories().filter((c) => !q || c.title.toLowerCase().includes(q));
+      const frag = document.createDocumentFragment();
+      for (const c of cats) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-card' + (c.id === npCategoryId ? ' selected' : '');
+        const left = document.createElement('span');
+        left.className = 'cat-card-left';
+        left.innerHTML = `<span>${c.icon || '🔍'}</span><span class="cat-card-name"></span>`;
+        left.querySelector('.cat-card-name').textContent = c.title;
+        btn.appendChild(left);
+
+        if (c.isDynamic) {
+          const badge = document.createElement('span');
+          badge.className = 'cat-badge';
+          badge.textContent = '🌐 NEW';
+          btn.appendChild(badge);
+        } else {
+          const cnt = document.createElement('span');
+          cnt.className = 'cat-count';
+          cnt.textContent = `${c.words.length}`;
+          btn.appendChild(cnt);
+        }
+
+        btn.addEventListener('click', () => {
+          npCategoryId = c.id;
+          renderCategoryGrid();
+        });
+        frag.appendChild(btn);
+      }
+      if (cats.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'grid-column:1/-1; padding:14px; text-align:center; color:var(--fg-muted); font-size:13px;';
+        empty.textContent = 'No matching categories.';
+        frag.appendChild(empty);
+      }
+      els.categoryGrid.innerHTML = '';
+      els.categoryGrid.appendChild(frag);
+    }
+
+    // Statistics Modal Rendering
+    function openStatsModal() {
+      closeModal('menuModal');
+      const uniquePlayed = Object.keys(wordHistory).length;
+      const discoveredCount = dynamicCategories.length;
+      const rowsHtml = Object.values(SIZE_PRESETS).map((p) => {
+        const b = stats.bySize[p.key];
+        const best = b.bestMs !== null ? formatTime(b.bestMs) : '—';
+        const avg = b.solved > 0 ? formatTime(Math.round(b.totalMs / b.solved)) : '—';
+        return `<tr><td><strong>${p.label}</strong> (${p.rows}×${p.cols})</td><td>${b.solved}</td><td>${best}</td><td>${avg}</td></tr>`;
+      }).join('');
+
+      els.statsBody.innerHTML = `
+        <div class="stat-kpis">
+          <div class="stat-card"><div class="stat-val">${stats.solvedCount}</div><div class="stat-lbl">Puzzles Solved</div></div>
+          <div class="stat-card"><div class="stat-val">${stats.totalWordsFound.toLocaleString()}</div><div class="stat-lbl">Total Words Found</div></div>
+          <div class="stat-card"><div class="stat-val">${stats.cleanSolves}</div><div class="stat-lbl">Clean Solves (0 Hints)</div></div>
+          <div class="stat-card"><div class="stat-val">${stats.dailyStreak} <span style="font-size:13px; color:var(--fg-muted);">/ ${stats.bestDailyStreak}</span></div><div class="stat-lbl">Daily Streak / Best</div></div>
+        </div>
+        <div class="section-label">Breakdown by Grid Size</div>
+        <table class="stat-table">
+          <thead><tr><th>Size</th><th>Solved</th><th>Best</th><th>Average</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="info-box" style="font-size:12.5px;">
+          Unique words played: <strong>${uniquePlayed.toLocaleString()}</strong> · Discovered online categories cached offline: <strong>${discoveredCount}</strong>
+        </div>
+      `;
+      openModal('statsModal');
+    }
+
+    // Win Modal
+    function openWinModal() {
+      if (!puzzle) return;
+      els.winEmoji.textContent = puzzle.hintsUsed === 0 ? '🏆' : '🎉';
+      els.winTitle.textContent = puzzle.hintsUsed === 0 ? 'Clean Sweep!' : 'All Words Found!';
+      els.winSub.textContent = `${puzzle.themeIcon} ${puzzle.themeTitle} (${puzzle.gridSize.rows}×${puzzle.gridSize.cols})`;
+      els.winKpis.innerHTML = `
+        <div class="stat-card"><div class="stat-val">${formatTime(puzzle.elapsedMs)}</div><div class="stat-lbl">Solve Time</div></div>
+        <div class="stat-card"><div class="stat-val">${puzzle.words.length}</div><div class="stat-lbl">Words Found</div></div>
+        <div class="stat-card"><div class="stat-val">${puzzle.hintsUsed}</div><div class="stat-lbl">Hints Used</div></div>
+        <div class="stat-card"><div class="stat-val">${stats.solvedCount}</div><div class="stat-lbl">Total Solved</div></div>
+      `;
+      openModal('winModal');
+    }
+
+    /* ================================================================
+       15. Hardened PWA Install-State Detection (Codeword v1.0.1)
+       ================================================================ */
+    function isRunningStandaloneSync() {
+      const modes = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'];
+      for (const m of modes) {
+        if (window.matchMedia && window.matchMedia(`(display-mode: ${m})`).matches) return true;
+      }
+      if (window.navigator.standalone === true) return true;
+      if (document.referrer && document.referrer.startsWith('android-app://')) return true;
+      if (localStorage.getItem(KEYS.PWA_INSTALLED) === '1') return true;
+      return false;
+    }
+
+    function detectPwaSourceParam() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get('source') === 'pwa') {
+          localStorage.setItem(KEYS.PWA_INSTALLED, '1');
+          url.searchParams.delete('source');
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        }
+      } catch (_) {}
+    }
+
+    function refreshInstallVisibility() {
+      isStandaloneInstalled = isRunningStandaloneSync();
+      els.menuInstallBtn.classList.toggle('hidden', isStandaloneInstalled);
+
+      if (!isStandaloneInstalled && typeof navigator.getInstalledRelatedApps === 'function') {
+        navigator.getInstalledRelatedApps().then((apps) => {
+          if (Array.isArray(apps) && apps.length > 0) {
+            isStandaloneInstalled = true;
+            localStorage.setItem(KEYS.PWA_INSTALLED, '1');
+            els.menuInstallBtn.classList.add('hidden');
+          }
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      // Auto-clear stale flag if the app was uninstalled and browser offers install again
+      localStorage.removeItem(KEYS.PWA_INSTALLED);
+      refreshInstallVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      localStorage.setItem(KEYS.PWA_INSTALLED, '1');
+      refreshInstallVisibility();
+      showToast('📲 Word Search installed for offline play!');
+    });
+
+    ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].forEach((m) => {
+      if (window.matchMedia) {
+        const mq = window.matchMedia(`(display-mode: ${m})`);
+        if (mq.addEventListener) mq.addEventListener('change', refreshInstallVisibility);
+      }
+    });
+
+    function handleInstallClick() {
+      closeModal('menuModal');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice && choice.outcome === 'accepted') {
+            localStorage.setItem(KEYS.PWA_INSTALLED, '1');
+            refreshInstallVisibility();
+          }
+          deferredInstallPrompt = null;
+        }).catch(() => {});
+        return;
+      }
+
+      // Platform-aware install guide
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      let html = '';
+      if (isIOS) {
+        html = `<div class="info-box"><p><strong>iPhone / iPad (Safari):</strong></p><p>1. Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</p><p>2. Scroll down and tap <strong>Add to Home Screen</strong>.</p><p>3. Tap <strong>Add</strong> to launch Word Search full-screen offline.</p></div>`;
+      } else if (isAndroid) {
+        html = `<div class="info-box"><p><strong>Android (Chrome / Edge):</strong></p><p>1. Tap the <strong>⋮</strong> browser menu in the top-right corner.</p><p>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p><p>3. Confirm to install Word Search for offline play.</p></div>`;
+      } else {
+        html = `<div class="info-box"><p><strong>Desktop (Chrome / Edge):</strong></p><p>1. Look for the <strong>Install</strong> icon inside the right edge of the address bar (or open the browser menu → <em>Save and share → Install page as app</em>).</p><p>2. Confirm <strong>Install</strong> to run Word Search in its own offline window.</p></div>`;
+      }
+      els.installModalBody.innerHTML = html;
+      openModal('installModal');
+    }
+
+    /* ================================================================
+       16. Event Wiring & Form-Field Shortcut Guard
+       ================================================================ */
+    els.menuBtn.addEventListener('click', () => openModal('menuModal'));
+    els.switcherBtn.addEventListener('click', openNewPuzzleModal);
+    els.hintBtn.addEventListener('click', handleHint);
+
+    els.soundBtn.addEventListener('click', () => {
+      prefs.sound = !prefs.sound;
+      applyPreferences();
+      if (prefs.sound) Sound.step(4);
+    });
+    els.hapticsBtn.addEventListener('click', () => {
+      prefs.haptics = !prefs.haptics;
+      applyPreferences();
+      if (prefs.haptics) Haptics.tap();
+    });
+
+    // Zoom Bar Controls
+    els.zoomInBtn.addEventListener('click', () => setZoomAtPoint(zoom + 0.35, null, null, true));
+    els.zoomOutBtn.addEventListener('click', () => setZoomAtPoint(zoom - 0.35, null, null, true));
+    els.zoomFitBtn.addEventListener('click', () => setZoomAtPoint(1.0, null, null, true));
+    els.panToggleBtn.addEventListener('click', () => {
+      if (zoom <= 1.02 && !panMode) {
+        setZoomAtPoint(1.65, null, null, true);
+      }
+      panMode = !panMode;
+      tapAnchor = null;
+      updateCellMarkers();
+      updatePanToggleUI();
+      showToast(panMode ? '✋ Pan Mode ON — drag grid with 1 finger' : '🔍 Select Mode — swipe or tap words', 1700);
+    });
+
+    // Main Menu Actions
+    els.menuNewBtn.addEventListener('click', openNewPuzzleModal);
+    els.menuResumeBtn.addEventListener('click', () => closeModal('menuModal'));
+    els.menuRestartBtn.addEventListener('click', () => {
+      closeModal('menuModal');
+      if (!puzzle) return;
+      puzzle.words.forEach((w) => { w.found = false; });
+      puzzle.status = 'active';
+      puzzle.hintsUsed = 0;
+      puzzle.elapsedMs = 0;
+      puzzle.statsRecorded = false;
+      puzzle.updatedAt = Date.now();
+      activeHint = null;
+      tapAnchor = null;
+      saveJSON(KEYS.ACTIVE, puzzle);
+      renderPuzzle();
+      showToast('🔄 Puzzle restarted');
+    });
+    els.menuStatsBtn.addEventListener('click', openStatsModal);
+    els.menuHelpBtn.addEventListener('click', () => { closeModal('menuModal'); openModal('helpModal'); });
+    els.menuAppearanceBtn.addEventListener('click', () => { closeModal('menuModal'); openModal('appearanceModal'); });
+    els.menuInstallBtn.addEventListener('click', handleInstallClick);
+
+    // New Puzzle Controls
+    document.querySelectorAll('[data-mode-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        npModeTab = btn.dataset.modeTab;
+        syncNewPuzzleTabs();
+      });
+    });
+    els.sizeGrid.querySelectorAll('.size-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        npSize = btn.dataset.size;
+        syncNewPuzzleTabs();
+      });
+    });
+    els.catSearchInput.addEventListener('input', renderCategoryGrid);
+    els.randomThemeBtn.addEventListener('click', () => {
+      const cats = getAllCategories();
+      if (!cats.length) return;
+      const pick = cats[Math.floor(Math.random() * cats.length)];
+      npCategoryId = pick.id;
+      els.catSearchInput.value = '';
+      renderCategoryGrid();
+      const sel = els.categoryGrid.querySelector('.cat-card.selected');
+      if (sel) sel.scrollIntoView({ block: 'nearest' });
+    });
+    els.discoverBtn.addEventListener('click', async () => {
+      const res = await discoverFreshCategory(true);
+      if (res && res.ok && res.category) {
+        npCategoryId = res.category.id;
+        els.catSearchInput.value = '';
+        renderCategoryGrid();
+      }
+    });
+
+    els.startPuzzleBtn.addEventListener('click', () => {
+      const relaxed = els.relaxedToggle.checked;
+      let customWords = [];
+      if (npModeTab === 'custom') {
+        const raw = els.customWordsInput.value || '';
+        customWords = raw
+          .split(/[\n,;|\s]+/)
+          .map((s) => s.toUpperCase().replace(/[^A-Z]/g, ''))
+          .filter((s) => s.length >= 3 && s.length <= 18);
+        const uniqCount = new Set(customWords).size;
+        if (uniqCount < 3) {
+          showToast('Please enter at least 3 valid words (3–18 letters each).');
+          els.customWordsInput.focus();
+          return;
+        }
+      }
+
+      prefs.lastModeTab = npModeTab;
+      prefs.lastSize = npSize;
+      prefs.lastCategoryId = npCategoryId;
+      prefs.relaxedOnly = relaxed;
+      saveJSON(KEYS.PREFS, prefs);
+
+      activeHint = null;
+      tapAnchor = null;
+      puzzle = createPuzzle({
+        puzzleType: npModeTab,
+        sizeKey: npSize,
+        categoryId: npCategoryId,
+        relaxedOnly: relaxed,
+        customTitle: els.customTitleInput.value,
+        customWords: customWords
+      });
+      saveJSON(KEYS.ACTIVE, puzzle);
+      closeModal('newPuzzleModal');
+      renderPuzzle();
+      showToast(`${puzzle.themeIcon} ${puzzle.themeTitle} ready!`, 1800);
+    });
+
+    // Statistics Reset Confirmation
+    els.openResetStatsBtn.addEventListener('click', () => openModal('resetConfirmModal'));
+    els.confirmResetStatsBtn.addEventListener('click', () => {
+      stats = normaliseStats(null);
+      saveJSON(KEYS.STATS, stats);
+      closeModal('resetConfirmModal');
+      openStatsModal();
+      showToast('Statistics have been reset.');
+    });
+
+    // Appearance Controls
+    els.darkModeToggle.addEventListener('change', () => {
+      prefs.mode = els.darkModeToggle.checked ? 'dark' : 'light';
+      applyPreferences();
+    });
+    els.showTimerToggle.addEventListener('change', () => {
+      prefs.showTimer = els.showTimerToggle.checked;
+      applyPreferences();
+    });
+    els.paletteGrid.querySelectorAll('.palette-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        prefs.theme = btn.dataset.palette;
+        applyPreferences();
+      });
+    });
+    els.resetAppearanceBtn.addEventListener('click', () => {
+      prefs.theme = DEFAULT_PREFS.theme;
+      prefs.mode = DEFAULT_PREFS.mode;
+      prefs.showTimer = DEFAULT_PREFS.showTimer;
+      applyPreferences();
+      showToast('Appearance reset to defaults.');
+    });
+
+    // Win Modal Next Action
+    els.winNextBtn.addEventListener('click', () => {
+      closeModal('winModal');
+      openNewPuzzleModal();
+    });
+
+    // Global Keyboard Shortcuts with Strict Form-Field Guard
+    window.addEventListener('keydown', (e) => {
+      const ae = document.activeElement;
+      const inForm = ae && (
+        ae.tagName === 'INPUT' ||
+        ae.tagName === 'TEXTAREA' ||
+        ae.tagName === 'SELECT' ||
+        ae.isContentEditable
+      );
+      if (e.key === 'Escape') {
+        if (openModalStack.length > 0) {
+          closeTopModal();
+        } else if (tapAnchor) {
+          tapAnchor = null;
+          updateCellMarkers();
+        }
+        return;
+      }
+      if (inForm || openModalStack.length > 0 || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setZoomAtPoint(zoom + 0.3, null, null, true);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        setZoomAtPoint(zoom - 0.3, null, null, true);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        setZoomAtPoint(1.0, null, null, true);
+      } else if (e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        handleHint();
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        els.panToggleBtn.click();
+      }
+    });
+
+    // Viewport resize & orientation listeners
+    window.addEventListener('resize', updateVisualViewportVars);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', updateVisualViewportVars);
+      window.visualViewport.addEventListener('scroll', updateVisualViewportVars);
+    }
+
+    /* ================================================================
+       17. Boot Sequence & Service Worker Registration
+       ================================================================ */
+    function boot() {
+      detectPwaSourceParam();
+      refreshInstallVisibility();
+      applyPreferences();
+      updateVisualViewportVars();
+
+      // Resume saved puzzle or generate initial fresh Medium puzzle
+      const saved = loadJSON(KEYS.ACTIVE, null);
+      if (saved && saved.version === 1 && Array.isArray(saved.grid) && Array.isArray(saved.words) && saved.words.length > 0) {
+        puzzle = saved;
+      } else {
+        puzzle = createPuzzle({
+          puzzleType: 'themed',
+          sizeKey: prefs.lastSize || 'medium',
+          categoryId: prefs.lastCategoryId || 'british-wildlife',
+          relaxedOnly: Boolean(prefs.relaxedOnly)
+        });
+        saveJSON(KEYS.ACTIVE, puzzle);
+      }
+
+      renderPuzzle();
+      startTimerLoop();
+
+      // Register offline Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js?v=1.0.0').catch(() => {});
+        });
+      }
+
+      // Sensible-frequency Online Fresh-Category Discovery (1 category per 24h when online)
+      setTimeout(() => {
+        discoverFreshCategory(false).catch(() => {});
+      }, 1800);
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>
